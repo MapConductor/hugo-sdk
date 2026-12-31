@@ -1,1 +1,28 @@
-{{ define "main" }}<h1>{{ .Title }}</h1>{{ .Content }}{{ end }}
+{{ define "main" }}
+{{- $samples := partial "samples.html" . }}
+{{- $written := partial "written-in.html" . }}
+{{- $previous := false }}{{ $next := false }}{{ $found := false }}
+{{- range $samples }}
+  {{- if $found }}{{ if not $next }}{{ $next = . }}{{ end }}
+  {{- else if eq . $ }}{{ $found = true }}
+  {{- else }}{{ $previous = . }}{{ end }}
+{{- end }}
+<article class="markdown"{{ if ne $written site.Language.Lang }} lang="{{ $written }}"{{ end }}>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+<nav class="pager">
+  {{- with $previous }}<a href="{{ .RelPermalink }}">← {{ T "previous" }}: {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+  {{- with $next }}<a href="{{ .RelPermalink }}">{{ T "next" }}: {{ .Title }} →</a>{{ end }}
+</nav>
+<details class="source">
+  <summary>{{ T "source" }}</summary>
+  {{ transform.Highlight .RawContent "md" }}
+</details>
+{{- /* A sample's own script (script.ts next to it), built by Hugo; it imports only what the import map gives. */}}
+{{- with .Resources.Get "script.ts" }}
+{{- with . | js.Build (dict "format" "esm" "minify" true "externals" (slice "@mapconductor/*")) }}
+<script type="module" src="{{ .RelPermalink }}"></script>
+{{- end }}
+{{- end }}
+{{ end }}

@@ -1,9 +1,73 @@
+# The sample site: astro-sdk's samples that this repository's modules can show
+# (content/ is generated: npm run sync-samples), in the same layout as
+# astro-sdk's example site.
+# Needs Hugo 0.153 or later (module.mounts.sites); the modules need 0.146.
 baseURL = "http://localhost:1313/"
 title = "MapConductor for Hugo"
-locale = "ja"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "section"]
+defaultContentLanguage = "ja"
+defaultContentLanguageInSubdir = true
 
 # The modules of this repository, as themes (no Go needed). A site elsewhere
-# adds them as Hugo Modules or as a git submodule under themes/.
+# adds them as Hugo Modules or as theme components under themes/.
 themesDir = "../.."
 theme = ["hugo-sdk", "hugo-for-maplibre"]
+
+[params]
+  # The sidebar's order (the samples' `category`), then each sample's `order`.
+  categories = ["start", "provider", "bubble", "marker", "shape", "layer", "extension", "script"]
+
+[languages]
+  [languages.ja]
+    label = "日本語"
+    weight = 1
+  [languages.en]
+    label = "English"
+    weight = 2
+  [languages.de]
+    label = "Deutsch"
+    weight = 3
+  [languages.es-419]
+    label = "Español (Latinoamérica)"
+    weight = 4
+  [languages.th]
+    label = "ไทย"
+    weight = 5
+  [languages.hi]
+    label = "हिन्दी"
+    weight = 6
+
+# Each language's pages first, then the Japanese ones for every language: a page
+# not written in a language yet is the Japanese page (as astro-sdk's site does),
+# files included. For the same page, the first mount wins.
+[module]
+  [[module.mounts]]
+    source = "content/en"
+    target = "content"
+    [module.mounts.sites.matrix]
+      languages = "en"
+  [[module.mounts]]
+    source = "content/de"
+    target = "content"
+    [module.mounts.sites.matrix]
+      languages = "de"
+  [[module.mounts]]
+    source = "content/es-419"
+    target = "content"
+    [module.mounts.sites.matrix]
+      languages = "es-419"
+  [[module.mounts]]
+    source = "content/th"
+    target = "content"
+    [module.mounts.sites.matrix]
+      languages = "th"
+  [[module.mounts]]
+    source = "content/hi"
+    target = "content"
+    [module.mounts.sites.matrix]
+      languages = "hi"
+  [[module.mounts]]
+    source = "content/ja"
+    target = "content"
+    [module.mounts.sites.matrix]
+      languages = "**"

@@ -5,7 +5,26 @@
   under the map.
 */ -}}
 {{- .Page.Store.Set "mapconductor" true -}}
+{{- /*
+  The page's files (its bundle) as published: a multilingual site publishes a
+  file the languages share once, so a relative path is resolved through this.
+*/ -}}
+{{- $s := newScratch -}}
+{{- range .Page.Resources -}}
+  {{- if and (ne .ResourceType "page") (not (strings.HasSuffix .Name ".ts")) -}}
+    {{- $s.SetInMap "files" .Name .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- $files := $s.Get "files" -}}
 <pre class="mapconductor-source" data-mc-source
   data-mc-path="{{ with .Page.File }}{{ .Path }}{{ end }}"
   data-mc-line="{{ .Position.LineNumber }}"
+  {{- with $files }} data-mc-files="{{ jsonify . }}"{{ end }}
   {{- if index .Attributes "show-code" }} data-mc-show-code{{ end }}><code class="language-mapconductor">{{ .Inner }}</code></pre>
+{{- if index .Attributes "show-code" }}
+{{- /* show-code: the block as written in the Markdown, highlighted as the page's code; shown once the map is there. */}}
+{{- $fence := cond (strings.Contains .Inner "```") "````" "```" }}
+<div class="mapconductor-code" data-mc-code hidden>
+{{ transform.Highlight (printf "%smapconductor\n%s\n%s" $fence (strings.TrimRight "\n" .Inner) $fence) "md" }}
+</div>
+{{- end }}
