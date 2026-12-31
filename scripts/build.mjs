@@ -78,6 +78,7 @@ await build({
     'astro-sdk-client': join(root, 'src/core/lib/astro-sdk-client.ts'),
     'astro-sdk-codec': join(root, 'src/core/lib/astro-sdk-codec.ts'),
     'astro-sdk-dsl-client': join(root, 'src/core/lib/astro-sdk-dsl-client.ts'),
+    'js-map-dsl': join(root, 'src/core/lib/js-map-dsl.ts'),
   },
   outdir: coreOut,
 });
@@ -86,31 +87,56 @@ copyFileSync(
   join(root, 'hugo-sdk/static/tile-sw.js'),
 );
 
-// ------------------------------------------------------------------ providers
+// ------------------------------------------------------------------ modules
+
+/**
+ * The providers (hugo-for-*) and extensions (hugo-*). Each is a Hugo module:
+ * <dir>/static/mapconductor/<name>/index.js registers its DSL definitions and
+ * loads its elements' client modules; <dir>/layouts/_partials/mapconductor/
+ * modules/<name>.html loads it (hugo-sdk's partial includes the ones a site has).
+ */
+const vectortileDist = join(astro, 'js-vectortile/vendor/vectortile');
+export const MODULES = [
+  {
+    name: 'maplibre',
+    dir: 'hugo-for-maplibre',
+    entry: 'src/providers/maplibre.ts',
+    stylesheet: requireFromAstro.resolve('@mapconductor/js-for-maplibre/style.css'),
+    copy: [[join(astroModules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']],
+  },
+  { name: 'geojson', dir: 'hugo-geojson', entry: 'src/extensions/geojson.ts' },
+  { name: 'kml', dir: 'hugo-kml', entry: 'src/extensions/kml.ts' },
+  { name: 'heatmap', dir: 'hugo-heatmap', entry: 'src/extensions/heatmap.ts' },
+  { name: 'marker-clustering', dir: 'hugo-marker-clustering', entry: 'src/extensions/marker-clustering.ts' },
+  { name: 'pmtiles', dir: 'hugo-pmtiles', entry: 'src/extensions/pmtiles.ts' },
+  { name: 'geopackage', dir: 'hugo-geopackage', entry: 'src/extensions/geopackage.ts' },
+  {
+    name: 'vectortile',
+    dir: 'hugo-vectortile',
+    entry: 'src/extensions/vectortile.ts',
+    // The renderer starts `new Worker(new URL('./worker.js', import.meta.url))`, and its
+    // wasm glue fetches `new URL('mvt_render_wasm_bg.wasm', import.meta.url)`: both next to the scripts.
+    workers: { worker: join(vectortileDist, 'dist/worker.js') },
+    copy: [[join(vectortileDist, 'pkg/mvt_render_wasm_bg.wasm'), 'mvt_render_wasm_bg.wasm']],
+  },
+];
 
 const external = Object.keys(SHARED);
 
-async function provider(name, { entry, stylesheets = [], copy = [] }) {
-  const out = join(root, `hugo-for-${name}/static/mapconductor/${name}`);
+async function buildModule({ name, dir, entry, stylesheet, workers, copy = [] }) {
+  const out = join(root, dir, 'static/mapconductor', name);
   clean(out);
-  await build({ ...common, entryPoints: { index: entry }, outdir: out, external });
-  if (stylesheets.length) {
-    await build({
-      ...common,
-      splitting: false,
-      plugins: [],
-      entryPoints: { style: stylesheets[0] },
-      outdir: out,
-    });
+  await build({ ...common, entryPoints: { index: join(root, entry) }, outdir: out, external });
+  if (workers) {
+    // A worker is its own script: nothing in it comes from the page's import map.
+    await build({ ...common, entryPoints: workers, outdir: out, chunkNames: 'worker-chunk-[hash]' });
+  }
+  if (stylesheet) {
+    await build({ ...common, splitting: false, plugins: [], entryPoints: { style: stylesheet }, outdir: out });
   }
   for (const [from, to] of copy) copyFileSync(from, join(out, to));
 }
 
-const maplibreDist = join(astroModules, 'maplibre-gl/dist');
-await provider('maplibre', {
-  entry: join(root, 'src/providers/maplibre.ts'),
-  stylesheets: [requireFromAstro.resolve('@mapconductor/js-for-maplibre/style.css')],
-  copy: [[join(maplibreDist, 'maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']],
-});
+for (const m of MODULES) await buildModule(m);
 
-console.log('built hugo-sdk and hugo-for-maplibre');
+console.log(`built hugo-sdk and ${MODULES.map((m) => m.dir).join(', ')}`);

@@ -35,6 +35,48 @@
       "@mapconductor/astro-for-maplibre/client": [
         "./astro-sdk/astro-for-maplibre/src/client.ts"
       ],
+      "@mapconductor/astro-geojson/dsl": [
+        "./astro-sdk/astro-geojson/src/dsl.ts"
+      ],
+      "@mapconductor/astro-geojson/client": [
+        "./astro-sdk/astro-geojson/src/client.ts"
+      ],
+      "@mapconductor/astro-kml/dsl": [
+        "./astro-sdk/astro-kml/src/dsl.ts"
+      ],
+      "@mapconductor/astro-kml/client": [
+        "./astro-sdk/astro-kml/src/client.ts"
+      ],
+      "@mapconductor/astro-heatmap/dsl": [
+        "./astro-sdk/astro-heatmap/src/dsl.ts"
+      ],
+      "@mapconductor/astro-heatmap/client": [
+        "./astro-sdk/astro-heatmap/src/client.ts"
+      ],
+      "@mapconductor/astro-marker-clustering/dsl": [
+        "./astro-sdk/astro-marker-clustering/src/dsl.ts"
+      ],
+      "@mapconductor/astro-marker-clustering/client": [
+        "./astro-sdk/astro-marker-clustering/src/client.ts"
+      ],
+      "@mapconductor/astro-pmtiles/dsl": [
+        "./astro-sdk/astro-pmtiles/src/dsl.ts"
+      ],
+      "@mapconductor/astro-pmtiles/client": [
+        "./astro-sdk/astro-pmtiles/src/client.ts"
+      ],
+      "@mapconductor/astro-geopackage/dsl": [
+        "./astro-sdk/astro-geopackage/src/dsl.ts"
+      ],
+      "@mapconductor/astro-geopackage/client": [
+        "./astro-sdk/astro-geopackage/src/client.ts"
+      ],
+      "@mapconductor/astro-vectortile/dsl": [
+        "./astro-sdk/astro-vectortile/src/dsl.ts"
+      ],
+      "@mapconductor/astro-vectortile/client": [
+        "./astro-sdk/astro-vectortile/src/client.ts"
+      ],
       "*": [
         "./node_modules/*",
         "./astro-sdk/node_modules/*"

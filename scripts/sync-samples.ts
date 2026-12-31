@@ -21,7 +21,7 @@
  *
  * content/ is generated: edit the samples in astro-sdk.
  */
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { blockToHtml, defaultMapId } from '../src/core/compile';
 import { DSL_MODULES } from '../src/dsl-modules';
@@ -29,6 +29,13 @@ import shared from './shared.json';
 
 const SOURCE = 'astro-sdk/examples/basic/src/content/samples';
 const OUT = 'examples/basic/content';
+/**
+ * The few words that are Astro's own, written for Hugo:
+ *   overrides/<page>/<lang>.md    its `## ` sections replace the sample's sections of the same heading;
+ *   overrides/<page>/<lang>.json  [from, to] pairs of text.
+ * A heading or a text no longer in the sample stops the sync: the sample changed, look again.
+ */
+const OVERRIDES = 'examples/basic/overrides';
 const DEFAULT_LANGUAGE = 'ja';
 const LANGUAGES = ['ja', 'en', 'de', 'es-419', 'th', 'hi'];
 
@@ -70,9 +77,52 @@ function unsupported(page: string, files: string[]): string | null {
   return null;
 }
 
-/** Hugo drops the words after a code block's language: show-code becomes an attribute. */
-const forHugo = (markdown: string) =>
-  markdown.replace(/^(`{3,})mapconductor show-code[ \t]*$/gm, '$1mapconductor {show-code=true}');
+/** An astro-sdk package -> this repository's Hugo module (astro-for-x -> hugo-for-x, astro-x -> hugo-x). */
+const hugoModule = (pkg: string) => pkg.replace(/^@mapconductor\/astro-/, 'hugo-');
+
+/**
+ * Markdown as Hugo wants it:
+ *   - Hugo drops the words after a code block's language: show-code becomes an attribute;
+ *   - `npm install @mapconductor/astro-…` becomes the modules to import in hugo.toml,
+ *     and a package named in the text becomes its module.
+ * Other words about Astro (hello-map's setup) are the sample's own.
+ */
+function forHugo(markdown: string): string {
+  return markdown
+    .replace(/MapConductor for Astro/g, 'MapConductor for Hugo')
+    .replace(/^(`{3,})mapconductor show-code[ \t]*$/gm, '$1mapconductor {show-code=true}')
+    .replace(/^(`{3,})(?:sh|bash|shell)?\nnpm install ((?:@mapconductor\/astro-[\w-]+ ?)+)\n\1$/gm, (_, fence: string, pkgs: string) => {
+      const imports = pkgs
+        .trim()
+        .split(/\s+/)
+        .map((p) => `[[module.imports]]\n  path = "github.com/MapConductor/hugo-sdk/${hugoModule(p)}"`);
+      return `${fence}toml\n# hugo.toml\n${imports.join('\n')}\n${fence}`;
+    })
+    .replace(/`(@mapconductor\/astro-[\w-]+)`/g, (_, pkg: string) => `\`${hugoModule(pkg)}\``);
+}
+
+function overridden(page: string, lang: string, markdown: string): string {
+  const base = join(OVERRIDES, page, lang);
+  let out = markdown;
+  if (existsSync(`${base}.md`)) {
+    const sections = readFileSync(`${base}.md`, 'utf8').split(/^(?=## )/m).filter((t) => t.trim());
+    for (const section of sections) {
+      const heading = section.split('\n', 1)[0]!;
+      const start = out.indexOf(`\n${heading}\n`);
+      if (start < 0) throw new Error(`${base}.md: "${heading}" is not in ${page}/${lang}.md`);
+      const next = out.indexOf('\n## ', start + heading.length + 1);
+      const end = next < 0 ? out.length : next;
+      out = `${out.slice(0, start + 1)}${section.trimEnd()}\n${out.slice(end)}`;
+    }
+  }
+  if (existsSync(`${base}.json`)) {
+    for (const [from, to] of JSON.parse(readFileSync(`${base}.json`, 'utf8')) as [string, string][]) {
+      if (!out.includes(from)) throw new Error(`${base}.json: "${from}" is not in ${page}/${lang}.md`);
+      out = out.split(from).join(to);
+    }
+  }
+  return out;
+}
 
 rmSync(OUT, { recursive: true, force: true });
 const taken: string[] = [];
@@ -90,7 +140,8 @@ for (const page of readdirSync(SOURCE).sort()) {
     const dir = join(OUT, lang ?? DEFAULT_LANGUAGE, page);
     mkdirSync(dir, { recursive: true });
     if (lang) {
-      writeFileSync(join(dir, 'index.md'), forHugo(readFileSync(join(SOURCE, page, file), 'utf8')));
+      const markdown = readFileSync(join(SOURCE, page, file), 'utf8');
+      writeFileSync(join(dir, 'index.md'), forHugo(overridden(page, lang, markdown)));
     } else {
       copyFileSync(join(SOURCE, page, file), join(dir, file));
     }

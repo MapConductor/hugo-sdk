@@ -17,15 +17,20 @@ A Hugo site needs no npm: the modules carry the built scripts.
 |---|---|
 | `hugo-sdk/` | The render hook of ```` ```mapconductor ```` blocks, the partial that loads the scripts, the page script (the DSL compiler and astro-sdk's elements and interpreter), and js-sdk-core's tile service worker (`/tile-sw.js`). |
 | `hugo-for-maplibre/` | `MapLibreMapView` / `MapLibreMapView2D` (astro-for-maplibre), with maplibre-gl's worker. |
+| `hugo-geojson/`, `hugo-kml/` | `GeoJSONLayer` / `KMLLayer`. Each fetches its `source` and hit-tests map clicks for its `onClick`. |
+| `hugo-heatmap/` | `HeatmapOverlay { HeatmapPoint / HeatmapPoints }`. |
+| `hugo-marker-clustering/` | `MarkerClusterGroup { Marker / Markers }`. |
+| `hugo-pmtiles/`, `hugo-geopackage/` | `PMTilesRasterLayer` / `GeoPackageRasterLayer`. The archive is read a range at a time. |
+| `hugo-vectortile/` | `VectorTileLayer { style }`, with the renderer's worker and wasm. |
 | `astro-sdk/` (submodule) | The source of the elements, the providers and js-map-dsl. Only this repository's build reads it. |
 | `src/`, `scripts/build.mjs` | The page script and the providers' entries; the build writes them into the modules' `static/`. |
-| `examples/basic/` | The sample site, laid out as astro-sdk's: sidebar by category, previous / next, the page's Markdown, six languages (a page not translated yet is the Japanese one). Its `content/` is generated from astro-sdk's samples by `npm run sync-samples`: the pages this repository's modules can show. |
+| `examples/basic/` | The sample site, laid out as astro-sdk's: sidebar by category, previous / next, the page's Markdown, six languages (a page not translated yet is the Japanese one). Its `content/` is generated from astro-sdk's samples by `npm run sync-samples`: the pages this repository's modules can show, with install instructions turned into module imports; `overrides/` holds the few words that are Astro's own, written for Hugo. |
 
 ## Use
 
 Requires Hugo 0.146 or later.
 
-Add the modules, as Hugo Modules (needs Go):
+Add hugo-sdk, a provider and the extensions the blocks use, as Hugo Modules (needs Go):
 
 ```toml
 # hugo.toml
@@ -34,12 +39,14 @@ Add the modules, as Hugo Modules (needs Go):
     path = "github.com/MapConductor/hugo-sdk/hugo-sdk"
   [[module.imports]]
     path = "github.com/MapConductor/hugo-sdk/hugo-for-maplibre"
+  [[module.imports]]
+    path = "github.com/MapConductor/hugo-sdk/hugo-geojson"   # GeoJSONLayer, if the blocks use it
 ```
 
 or as theme components, without Go (`git submodule add https://github.com/MapConductor/hugo-sdk.git themes/mapconductor`):
 
 ```toml
-theme = ["mapconductor/hugo-sdk", "mapconductor/hugo-for-maplibre", "your-theme"]
+theme = ["mapconductor/hugo-sdk", "mapconductor/hugo-for-maplibre", "mapconductor/hugo-geojson", "your-theme"]
 ```
 
 Then load the scripts in the `<head>` of the layout:
@@ -70,13 +77,13 @@ It may import `@mapconductor/js-sdk-core`, `@mapconductor/astro-sdk/client` and 
 - **Mistakes are shown on the page, not at build time.** Hugo runs no JavaScript while it builds, so a block is compiled in the browser. A mistake replaces the map with its message, file and line (`samples/x/index.md:11:5: Unknown element Markr (did you mean Marker?)`), and is also logged to the console. Without JavaScript the block's source stays on the page as code.
 - **Relative files** (images in a bubble, `ImageIcon("./pin.png")`, `GroundImage`'s image) are the page's bundle files (`content/x/index.md` next to `pin.png`). The render hook passes the URLs Hugo published them at, so they work on every language of a multilingual site too (Hugo publishes a file the languages share once).
 - **API keys** come from `params.mapconductor.env` (`PUBLIC_GOOGLE_MAPS_API_KEY = "…"`), or from the environment with a `HUGO_` prefix: `HUGO_PUBLIC_GOOGLE_MAPS_API_KEY` (Hugo's `getenv` reads only `HUGO_` variables). They are written into the pages, so use keys restricted to the site's domain. (MapLibre needs none.)
-- **The site's root:** the tile service worker is served at `/tile-sw.js`, so the layers drawn as tiles in the browser need the site at the root of its domain.
+- **The site's root:** the tile service worker is served at `/tile-sw.js`, so the layers drawn as tiles in the browser (GeoJSON, KML, heatmap, PMTiles, GeoPackage, vector tiles) need the site at the root of its domain. On a page's first visit they appear once the worker has taken over.
 - **The import map:** the partial writes a `<script type="importmap">` for the modules' shared scripts. A page should not have another one before it.
 
 ## How a page is built
 
 1. Hugo's render hook (`hugo-sdk/layouts/_markup/render-codeblock-mapconductor.html`) writes each block's source, escaped, as `<pre data-mc-source>` with its file and the line of its fence, and marks the page as having a map.
-2. The partial writes the import map (the shared modules: js-sdk-core, astro-sdk's client and codec, the registry), each provider's stylesheet and script, and the page script.
+2. The partial writes the import map (the shared modules: js-sdk-core, js-map-dsl, astro-sdk's client, codec and interpreter, the registry), the script of each module the site has (`_partials/mapconductor/modules/<name>.html`), and the page script.
 3. In the browser, each provider registers its DSL definitions. The page script compiles each block with js-map-dsl (parsed, every name in every branch checked, evaluated once) and writes the same `<mc-*>` elements astro-sdk writes at build time, with each bubble's Markdown as HTML, keeping only the HTML GitHub shows. Then it loads astro-sdk's elements, the map views of the providers used, and, for a block with vars or events, the interpreter.
 
 The compiler adds about 53 KB (gzip) to a page with a map: the Markdown parser 40 KB and js-map-dsl 15 KB. MapLibre itself is about 275 KB, its worker 144 KB.
@@ -87,7 +94,7 @@ The compiler adds about 53 KB (gzip) to a page with a map: the Markdown parser 4
 npm install
 npm run setup      # the astro-sdk submodule, its packages, built
 npm run build      # writes hugo-sdk/static and hugo-for-*/static
-npm run sync-samples  # examples/basic/content from astro-sdk's samples
+npm run sync-samples  # examples/basic/content from astro-sdk's samples (restart hugo server after it)
 npm test           # compiles every block of examples/basic in Node
 npm run typecheck
 cd examples/basic && hugo server

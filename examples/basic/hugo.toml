@@ -11,7 +11,17 @@ defaultContentLanguageInSubdir = true
 # The modules of this repository, as themes (no Go needed). A site elsewhere
 # adds them as Hugo Modules or as theme components under themes/.
 themesDir = "../.."
-theme = ["hugo-sdk", "hugo-for-maplibre"]
+theme = [
+  "hugo-sdk",
+  "hugo-for-maplibre",
+  "hugo-geojson",
+  "hugo-kml",
+  "hugo-heatmap",
+  "hugo-marker-clustering",
+  "hugo-pmtiles",
+  "hugo-geopackage",
+  "hugo-vectortile",
+]
 
 [params]
   # The sidebar's order (the samples' `category`), then each sample's `order`.

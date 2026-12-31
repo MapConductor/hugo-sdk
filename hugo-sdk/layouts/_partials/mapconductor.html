@@ -16,6 +16,7 @@
   "@mapconductor/astro-sdk/client" (printf "%sastro-sdk-client.js" $core | relURL)
   "@mapconductor/astro-sdk/codec" (printf "%sastro-sdk-codec.js" $core | relURL)
   "@mapconductor/astro-sdk/dsl-client" (printf "%sastro-sdk-dsl-client.js" $core | relURL)
+  "@mapconductor/js-map-dsl" (printf "%sjs-map-dsl.js" $core | relURL)
 -}}
 {{- printf "<script type=\"importmap\">%s</script>" (dict "imports" $imports | jsonify) | safeHTML }}
 {{- /*
@@ -35,9 +36,9 @@
 {{- with $keys.Get "env" }}
 {{- printf "<script type=\"application/json\" id=\"mapconductor-env\">%s</script>" (jsonify .) | safeHTML }}
 {{- end }}
-{{- /* The providers' modules (hugo-for-*), those the site has. */ -}}
-{{- range $name := slice "maplibre" }}
-{{- $p := printf "mapconductor/providers/%s.html" $name }}
+{{- /* The providers (hugo-for-*) and extensions (hugo-*) the site has. */ -}}
+{{- range $name := slice "maplibre" "geojson" "kml" "heatmap" "marker-clustering" "pmtiles" "geopackage" "vectortile" }}
+{{- $p := printf "mapconductor/modules/%s.html" $name }}
 {{- if templates.Exists (printf "_partials/%s" $p) }}{{ partial $p $page }}{{ end }}
 {{- end }}
 <script type="module" src="{{ printf "%smapconductor.js" $core | relURL }}"></script>
