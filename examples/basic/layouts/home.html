@@ -1,0 +1,2 @@
+{{ define "main" }}<h1>{{ site.Title }}</h1>{{ .Content }}
+<ul>{{ range (site.GetPage "/samples").Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> — {{ .Description }}</li>{{ end }}</ul>{{ end }}

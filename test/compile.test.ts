@@ -1,0 +1,106 @@
+/**
+ * The compiler of hugo-sdk (src/core/compile.ts), in Node: it needs no DOM.
+ * Every block of the example site compiles, errors name the Markdown file and
+ * its line, and a bubble's Markdown keeps only the HTML GitHub shows.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import maplibre from '@mapconductor/astro-for-maplibre/dsl';
+import { blockToHtml, defaultMapId, hash } from '../src/core/compile';
+
+const context = { modules: [maplibre] };
+const where = (fenceLine = 1, path = 'test.md') => ({
+  path,
+  fenceLine,
+  defaultMapId: defaultMapId(path, 0),
+});
+
+/** The ```mapconductor blocks of a Markdown file, with their fence lines. */
+function blocksOf(text: string): { source: string; fenceLine: number }[] {
+  const lines = text.split('\n');
+  const out: { source: string; fenceLine: number }[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const open = /^(`{3,})mapconductor\b/.exec(lines[i]!);
+    if (!open) continue;
+    const body: string[] = [];
+    let j = i + 1;
+    while (j < lines.length && !lines[j]!.startsWith(open[1]!)) body.push(lines[j++]!);
+    out.push({ source: body.join('\n'), fenceLine: i + 1 });
+    i = j;
+  }
+  return out;
+}
+
+function markdownFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    return statSync(p).isDirectory() ? markdownFiles(p) : p.endsWith('.md') ? [p] : [];
+  });
+}
+
+test('every block of the example site compiles', () => {
+  const files = markdownFiles('examples/basic/content');
+  let count = 0;
+  for (const file of files) {
+    for (const b of blocksOf(readFileSync(file, 'utf8'))) {
+      const out = blockToHtml(b.source, where(b.fenceLine, file), context);
+      assert.match(out.html, /<mc-maplibre-map-view[ -]/, file);
+      count++;
+    }
+  }
+  assert.ok(count >= 12, `only ${count} blocks`);
+});
+
+test('the map id: the block\'s id, else one keyed by the document', () => {
+  const plain = blockToHtml('MapLibreMapView { }', where(1, 'a/b.md'), context);
+  assert.match(plain.html, new RegExp(`id="mc-map-${hash('a/b.md')}-0"`));
+  const named = blockToHtml('MapLibreMapView { id = "my-map" }', where(), context);
+  assert.match(named.html, /id="my-map"/);
+});
+
+test('an error names the file and the line in it', () => {
+  const source = 'MapLibreMapView {\n    Markr { }\n}';
+  assert.throws(
+    () => blockToHtml(source, where(7, 'samples/x/index.md'), context),
+    /samples\/x\/index\.md:9:\d+: Unknown element Markr/,
+  );
+});
+
+test('a bubble keeps only the HTML GitHub shows', () => {
+  const source = [
+    'MapLibreMapView {',
+    '    Marker { id = "m"; position = (35.68, 139.76) }',
+    '    InfoBubble {',
+    '        marker = "m"',
+    '        content {',
+    '            **bold** <kbd>K</kbd> <script>alert(1)</script>',
+    '            <img src="x.png" onerror="alert(1)">',
+    '            [bad](javascript:alert(1))',
+    '        }',
+    '    }',
+    '}',
+  ].join('\n');
+  const { html } = blockToHtml(source, where(), context);
+  assert.match(html, /<strong>bold<\/strong>/);
+  assert.match(html, /<kbd>K<\/kbd>/);
+  assert.doesNotMatch(html, /<script>alert/);
+  assert.doesNotMatch(html, /onerror/);
+  assert.doesNotMatch(html, /javascript:/);
+});
+
+test('a block with vars carries its program for the interpreter', () => {
+  const source = [
+    'MapLibreMapView {',
+    '    var selected = null',
+    '    onMapClick { selected = null }',
+    '}',
+  ].join('\n');
+  const out = blockToHtml(source, where(), context);
+  assert.equal(out.interactive, true);
+  assert.match(out.html, /<script type="application\/mapconductor\+json"/);
+  const still = blockToHtml('MapLibreMapView { }', where(), context);
+  assert.equal(still.interactive, false);
+  assert.doesNotMatch(still.html, /<script/);
+});

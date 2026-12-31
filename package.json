@@ -1,0 +1,24 @@
+{
+  "name": "mapconductor-hugo-sdk",
+  "private": true,
+  "type": "module",
+  "description": "Builds the Hugo modules (hugo-sdk, hugo-for-*) from astro-sdk's Custom Elements and js-map-dsl. Hugo sites do not need npm.",
+  "scripts": {
+    "setup": "git submodule update --init --recursive && cd astro-sdk && npm ci && npm run build:packages",
+    "build": "node scripts/build.mjs",
+    "test": "NODE_PATH=astro-sdk/node_modules esbuild test/compile.test.ts --bundle --platform=node --format=esm --outfile=test/.out/compile.test.mjs --log-level=warning && node --test test/.out/compile.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "hast-util-to-html": "^9.0.5",
+    "mdast-util-from-markdown": "^2.0.2",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-to-hast": "^13.2.0",
+    "micromark-extension-gfm": "^3.0.0"
+  }
+}
