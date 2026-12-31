@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+  <style>
+    body { max-width: 860px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.7; }
+    pre { background: #f6f8fa; padding: 12px; overflow-x: auto; line-height: 1.45; }
+  </style>
+  {{ partial "mapconductor.html" . }}
+</head>
+<body>
+  <nav><a href="{{ "/" | relURL }}">{{ site.Title }}</a></nav>
+  <main>{{ block "main" . }}{{ end }}</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{{- /*
+  A ```mapconductor block: its source, escaped, for the page script to turn
+  into the map (Hugo runs no JavaScript while it builds). Without JavaScript
+  the source stays readable as code. ```mapconductor {show-code=true} keeps it
+  under the map.
+*/ -}}
+{{- .Page.Store.Set "mapconductor" true -}}
+<pre class="mapconductor-source" data-mc-source
+  data-mc-path="{{ with .Page.File }}{{ .Path }}{{ end }}"
+  data-mc-line="{{ .Position.LineNumber }}"
+  {{- if index .Attributes "show-code" }} data-mc-show-code{{ end }}><code class="language-mapconductor">{{ .Inner }}</code></pre>

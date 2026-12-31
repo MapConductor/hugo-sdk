@@ -1,0 +1,4 @@
+[submodule "astro-sdk"]
+	path = astro-sdk
+	url = git@github.com:MapConductor/astro-sdk.git
+	branch = main

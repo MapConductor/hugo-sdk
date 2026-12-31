@@ -1,3 +1,85 @@
 # MapConductor for Hugo
 
-Maps in the Markdown of a Hugo site: ```mapconductor blocks, the same map DSL as astro-sdk and docusaurus-sdk. Work in progress.
+A ```` ```mapconductor ```` code block in the Markdown of a Hugo site becomes a map. The blocks are written the same way as MapConductor for Astro and for Docusaurus (the same DSL, `@mapconductor/js-map-dsl`), and are drawn with astro-sdk's Custom Elements.
+
+```mapconductor
+MapLibreMapView {
+    cameraPosition = MapCameraPosition(position = (35.6812, 139.7671), zoom = 14)
+    Marker { position = (35.6812, 139.7671); icon = DefaultMarkerIcon(label = "駅") }
+}
+```
+
+A Hugo site needs no npm: the modules carry the built scripts.
+
+## Modules
+
+| | |
+|---|---|
+| `hugo-sdk/` | The render hook of ```` ```mapconductor ```` blocks, the partial that loads the scripts, the page script (the DSL compiler and astro-sdk's elements and interpreter), and js-sdk-core's tile service worker (`/tile-sw.js`). |
+| `hugo-for-maplibre/` | `MapLibreMapView` / `MapLibreMapView2D` (astro-for-maplibre), with maplibre-gl's worker. |
+| `astro-sdk/` (submodule) | The source of the elements, the providers and js-map-dsl. Only this repository's build reads it. |
+| `src/`, `scripts/build.mjs` | The page script and the providers' entries; the build writes them into the modules' `static/`. |
+| `examples/basic/` | The samples, in Japanese: the pages of astro-sdk's sample site that use MapLibre and the core elements. |
+
+## Use
+
+Requires Hugo 0.146 or later.
+
+Add the modules, as Hugo Modules (needs Go):
+
+```toml
+# hugo.toml
+[module]
+  [[module.imports]]
+    path = "github.com/MapConductor/hugo-sdk/hugo-sdk"
+  [[module.imports]]
+    path = "github.com/MapConductor/hugo-sdk/hugo-for-maplibre"
+```
+
+or as theme components, without Go (`git submodule add https://github.com/MapConductor/hugo-sdk.git themes/mapconductor`):
+
+```toml
+theme = ["mapconductor/hugo-sdk", "mapconductor/hugo-for-maplibre", "your-theme"]
+```
+
+Then load the scripts in the `<head>` of the layout:
+
+```go-html-template
+{{ partial "mapconductor.html" . }}
+```
+
+Only pages that have a block get the scripts. A page that shows other pages' content (a list with `.Content` of each) has to ask for them: `params.mapconductor.always = true`.
+
+### Differences from Astro and Docusaurus
+
+- **`show-code`:** Hugo drops the words after the language of a code block, so the block's own code is kept under the map with an attribute: ```` ```mapconductor {show-code=true} ````.
+- **Mistakes are shown on the page, not at build time.** Hugo runs no JavaScript while it builds, so a block is compiled in the browser. A mistake replaces the map with its message, file and line (`samples/x/index.md:11:5: Unknown element Markr (did you mean Marker?)`), and is also logged to the console. Without JavaScript the block's source stays on the page as code.
+- **Relative files** (images in a bubble, `GroundImage { image = "./photo.png" }`) are resolved from the page's URL, so put them in the page's bundle (`content/samples/x/index.md` next to `photo.png`).
+- **API keys** come from `params.mapconductor.env` (`PUBLIC_GOOGLE_MAPS_API_KEY = "…"`), or from the environment with a `HUGO_` prefix: `HUGO_PUBLIC_GOOGLE_MAPS_API_KEY` (Hugo's `getenv` reads only `HUGO_` variables). They are written into the pages, so use keys restricted to the site's domain. (MapLibre needs none.)
+- **The site's root:** the tile service worker is served at `/tile-sw.js`, so the layers drawn as tiles in the browser need the site at the root of its domain.
+- **The import map:** the partial writes a `<script type="importmap">` for the modules' shared scripts. A page should not have another one before it.
+
+## How a page is built
+
+1. Hugo's render hook (`hugo-sdk/layouts/_markup/render-codeblock-mapconductor.html`) writes each block's source, escaped, as `<pre data-mc-source>` with its file and the line of its fence, and marks the page as having a map.
+2. The partial writes the import map (the shared modules: js-sdk-core, astro-sdk's client and codec, the registry), each provider's stylesheet and script, and the page script.
+3. In the browser, each provider registers its DSL definitions. The page script compiles each block with js-map-dsl (parsed, every name in every branch checked, evaluated once) and writes the same `<mc-*>` elements astro-sdk writes at build time, with each bubble's Markdown as HTML, keeping only the HTML GitHub shows. Then it loads astro-sdk's elements, the map views of the providers used, and, for a block with vars or events, the interpreter.
+
+The compiler adds about 53 KB (gzip) to a page with a map: the Markdown parser 40 KB and js-map-dsl 15 KB. MapLibre itself is about 275 KB, its worker 144 KB.
+
+## Develop
+
+```sh
+npm install
+npm run setup      # the astro-sdk submodule, its packages, built
+npm run build      # writes hugo-sdk/static and hugo-for-*/static
+npm test           # compiles every block of examples/basic in Node
+npm run typecheck
+cd examples/basic && hugo server
+```
+
+The modules' `static/` is committed: after changing `src/` or bumping `astro-sdk`, run `npm run build` and commit its output.
+
+## License
+
+Apache-2.0

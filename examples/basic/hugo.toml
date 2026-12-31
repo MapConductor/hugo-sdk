@@ -1,0 +1,9 @@
+baseURL = "http://localhost:1313/"
+title = "MapConductor for Hugo"
+locale = "ja"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+
+# The modules of this repository, as themes (no Go needed). A site elsewhere
+# adds them as Hugo Modules or as a git submodule under themes/.
+themesDir = "../.."
+theme = ["hugo-sdk", "hugo-for-maplibre"]

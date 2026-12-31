@@ -1,0 +1,46 @@
+{{- /*
+  MapConductor's scripts. Put it in <head>:  {{ partial "mapconductor.html" . }}
+  Only pages with a ```mapconductor block get them (params.mapconductor.always
+  = true for pages that show other pages' content, such as lists).
+
+  The import map gives the providers' scripts (hugo-for-*) the shared modules
+  of hugo-sdk, so the page has one copy of each.
+*/ -}}
+{{- $page := . -}}
+{{- $_ := $page.Content -}}
+{{- if or ($page.Store.Get "mapconductor") site.Params.mapconductor.always -}}
+{{- $core := "mapconductor/core/" -}}
+{{- $imports := dict
+  "@mapconductor/hugo-sdk" (printf "%shugo-sdk.js" $core | relURL)
+  "@mapconductor/js-sdk-core" (printf "%sjs-sdk-core.js" $core | relURL)
+  "@mapconductor/astro-sdk/client" (printf "%sastro-sdk-client.js" $core | relURL)
+  "@mapconductor/astro-sdk/codec" (printf "%sastro-sdk-codec.js" $core | relURL)
+-}}
+{{- printf "<script type=\"importmap\">%s</script>" (dict "imports" $imports | jsonify) | safeHTML }}
+{{- /*
+  The map views' API keys, written into the page (the browser needs them):
+  public keys restricted to the site's domain only. From params.mapconductor.env
+  (Hugo lowercases param keys; they are written in capitals), or from the
+  environment as HUGO_PUBLIC_GOOGLE_MAPS_API_KEY etc. (Hugo's getenv reads HUGO_
+  variables only).
+*/ -}}
+{{- $keys := newScratch }}
+{{- range $k, $v := site.Params.mapconductor.env }}
+{{- $keys.SetInMap "env" (upper $k) (string $v) }}
+{{- end }}
+{{- range $name := slice "PUBLIC_ARCGIS_API_KEY" "PUBLIC_AZURE_MAPS_SUBSCRIPTION_KEY" "PUBLIC_GOOGLE_MAPS_API_KEY" "PUBLIC_HERE_API_KEY" "PUBLIC_LONGDO_API_KEY" "PUBLIC_MAPBOX_ACCESS_TOKEN" "PUBLIC_MAPKIT_TOKEN" "PUBLIC_MAPTILER_API_KEY" "PUBLIC_TOMTOM_API_KEY" }}
+{{- with getenv (printf "HUGO_%s" $name) }}{{ $keys.SetInMap "env" $name . }}{{ end }}
+{{- end }}
+{{- with $keys.Get "env" }}
+{{- printf "<script type=\"application/json\" id=\"mapconductor-env\">%s</script>" (jsonify .) | safeHTML }}
+{{- end }}
+{{- /* The providers' modules (hugo-for-*), those the site has. */ -}}
+{{- range $name := slice "maplibre" }}
+{{- $p := printf "mapconductor/providers/%s.html" $name }}
+{{- if templates.Exists (printf "_partials/%s" $p) }}{{ partial $p $page }}{{ end }}
+{{- end }}
+<script type="module" src="{{ printf "%smapconductor.js" $core | relURL }}"></script>
+<style>
+  .mapconductor-error { border: 2px solid #dc2626; border-radius: 4px; padding: 8px 12px; color: #991b1b; white-space: pre-wrap; }
+</style>
+{{- end -}}

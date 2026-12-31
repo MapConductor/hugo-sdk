@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "baseUrl": ".",
+    "paths": {
+      "@mapconductor/hugo-sdk": [
+        "./src/core/registry.ts"
+      ],
+      "@mapconductor/astro-sdk/client": [
+        "./astro-sdk/astro-sdk/src/client/index.ts"
+      ],
+      "@mapconductor/astro-sdk/codec": [
+        "./astro-sdk/astro-sdk/src/codec-entry.ts"
+      ],
+      "@mapconductor/astro-sdk/dsl-client": [
+        "./astro-sdk/astro-sdk/src/client/dsl.ts"
+      ],
+      "@mapconductor/astro-for-maplibre/dsl": [
+        "./astro-sdk/astro-for-maplibre/src/dsl.ts"
+      ],
+      "@mapconductor/astro-for-maplibre/client": [
+        "./astro-sdk/astro-for-maplibre/src/client.ts"
+      ],
+      "*": [
+        "./node_modules/*",
+        "./astro-sdk/node_modules/*"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "test"
+  ]
+}
