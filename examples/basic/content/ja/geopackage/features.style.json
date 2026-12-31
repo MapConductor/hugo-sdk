@@ -1,0 +1,126 @@
+{
+  "version": 8,
+  "glyphs": "https://gsi-cyberjapan.github.io/optimal_bvmap/glyphs/{fontstack}/{range}.pbf",
+  "sources": {
+    "gpkg": {
+      "type": "vector",
+      "url": "geopackage://./tokyo-station.gpkg",
+      "attribution": "<a href=\"https://github.com/gsi-cyberjapan/experimental_bvmap\" target=\"_blank\" rel=\"noopener noreferrer\">国土地理院ベクトルタイル提供実験</a>"
+    }
+  },
+  "layers": [
+    {
+      "id": "waterarea-0",
+      "source": "gpkg",
+      "source-layer": "waterarea",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#4aa3df",
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "building-0",
+      "source": "gpkg",
+      "source-layer": "building",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#f59e0b",
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "building-1",
+      "source": "gpkg",
+      "source-layer": "building",
+      "type": "line",
+      "paint": {
+        "line-color": "#b45309",
+        "line-width": 0.8
+      }
+    },
+    {
+      "id": "road-0",
+      "source": "gpkg",
+      "source-layer": "road",
+      "type": "line",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.8,
+          18,
+          [
+            "+",
+            2,
+            [
+              "coalesce",
+              [
+                "get",
+                "rnkWidth"
+              ],
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "railway-0",
+      "source": "gpkg",
+      "source-layer": "railway",
+      "type": "line",
+      "paint": {
+        "line-color": "#1f2937",
+        "line-width": 2
+      }
+    },
+    {
+      "id": "railway-1",
+      "source": "gpkg",
+      "source-layer": "railway",
+      "type": "line",
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": 1,
+        "line-dasharray": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "label-0",
+      "source": "gpkg",
+      "source-layer": "label",
+      "type": "symbol",
+      "minzoom": 15,
+      "layout": {
+        "text-field": [
+          "get",
+          "knj"
+        ],
+        "text-font": [
+          "NotoSansJP-Regular"
+        ],
+        "text-size": 16
+      },
+      "paint": {
+        "text-color": "#111827",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 2
+      }
+    }
+  ]
+}

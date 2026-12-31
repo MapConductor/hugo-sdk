@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>東山散策（MapConductor KML サンプル）</name>
+    <description>京都・東山の寺社・散策路・公園・見どころ。位置と形はおおよそです。英語は ExtendedData の name_en / kind_en / note_en。 Temples, shrines, walking routes, a park and sights of Higashiyama, Kyoto (positions and shapes are approximate). English in ExtendedData: name_en, kind_en, note_en.</description>
+    <Style id="temple">
+      <LineStyle><color>ff2a2ad6</color><width>2</width></LineStyle>
+      <PolyStyle><color>552a2ad6</color><fill>1</fill><outline>1</outline></PolyStyle>
+    </Style>
+    <Style id="shrine">
+      <LineStyle><color>ff0060ff</color><width>2</width></LineStyle>
+      <PolyStyle><color>550060ff</color><fill>1</fill><outline>1</outline></PolyStyle>
+    </Style>
+    <Style id="park">
+      <LineStyle><color>ff3c8c2a</color><width>2</width></LineStyle>
+      <PolyStyle><color>663cb432</color><fill>1</fill><outline>1</outline></PolyStyle>
+    </Style>
+    <Style id="route">
+      <LineStyle><color>ff00a5ff</color><width>5</width></LineStyle>
+    </Style>
+    <Style id="route-side">
+      <LineStyle><color>ffd08030</color><width>3</width></LineStyle>
+    </Style>
+    <Style id="spot-temple">
+      <IconStyle><color>ff2a2ad6</color></IconStyle>
+    </Style>
+    <Style id="spot-temple-hi">
+      <IconStyle><color>ff5050ff</color></IconStyle>
+    </Style>
+    <Style id="spot-shrine">
+      <IconStyle><color>ff0060ff</color></IconStyle>
+    </Style>
+    <Style id="spot-shrine-hi">
+      <IconStyle><color>ff40a0ff</color></IconStyle>
+    </Style>
+    <Style id="spot-park">
+      <IconStyle><color>ff3c8c2a</color></IconStyle>
+    </Style>
+    <Style id="spot-park-hi">
+      <IconStyle><color>ff50c850</color></IconStyle>
+    </Style>
+    <StyleMap id="spot-temple-map">
+      <Pair><key>normal</key><styleUrl>#spot-temple</styleUrl></Pair>
+      <Pair><key>highlight</key><styleUrl>#spot-temple-hi</styleUrl></Pair>
+    </StyleMap>
+    <StyleMap id="spot-shrine-map">
+      <Pair><key>normal</key><styleUrl>#spot-shrine</styleUrl></Pair>
+      <Pair><key>highlight</key><styleUrl>#spot-shrine-hi</styleUrl></Pair>
+    </StyleMap>
+    <StyleMap id="spot-park-map">
+      <Pair><key>normal</key><styleUrl>#spot-park</styleUrl></Pair>
+      <Pair><key>highlight</key><styleUrl>#spot-park-hi</styleUrl></Pair>
+    </StyleMap>
+    <Folder>
+      <name>寺社</name>
+      <Placemark>
+        <name>清水寺</name>
+        <styleUrl>#temple</styleUrl>
+        <ExtendedData><Data name="kind"><value>寺院（境内）</value></Data><Data name="note"><value>本堂の区画と奥の院の区画の 2 つの多角形を、1 つの地物（MultiGeometry）にまとめています。</value></Data><Data name="name_en"><value>Kiyomizu-dera</value></Data><Data name="kind_en"><value>Temple (grounds)</value></Data><Data name="note_en"><value>The main hall area and Oku-no-in are two polygons, kept in one feature (MultiGeometry).</value></Data></ExtendedData>
+        <MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>135.7838,34.99545,0 135.7852,34.9956,0 135.7858,34.9947,0 135.7847,34.9942,0 135.7837,34.9947,0 135.7838,34.99545,0</coordinates></LinearRing></outerBoundaryIs></Polygon><Polygon><outerBoundaryIs><LinearRing><coordinates>135.786,34.994,0 135.7868,34.9942,0 135.7871,34.9936,0 135.7863,34.9934,0 135.786,34.994,0</coordinates></LinearRing></outerBoundaryIs></Polygon></MultiGeometry>
+      </Placemark>
+      <Placemark>
+        <name>高台寺</name>
+        <styleUrl>#temple</styleUrl>
+        <ExtendedData><Data name="kind"><value>寺院（境内）</value></Data><Data name="note"><value>ねねの道の東側にある境内です。</value></Data><Data name="name_en"><value>Kodai-ji</value></Data><Data name="kind_en"><value>Temple (grounds)</value></Data><Data name="note_en"><value>Temple grounds on the east side of Nene-no-michi.</value></Data></ExtendedData>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>135.7804,35.0011,0 135.782,35.0012,0 135.7823,35.0002,0 135.7807,34.9999,0 135.7804,35.0011,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>八坂神社</name>
+        <styleUrl>#shrine</styleUrl>
+        <ExtendedData><Data name="kind"><value>神社（境内）</value></Data><Data name="note"><value>四条通の突き当たり、祇園の東端にある境内です。</value></Data><Data name="name_en"><value>Yasaka Shrine</value></Data><Data name="kind_en"><value>Shrine (grounds)</value></Data><Data name="note_en"><value>Shrine grounds at the end of Shijo-dori, on the eastern edge of Gion.</value></Data></ExtendedData>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>135.778,35.0042,0 135.7796,35.0042,0 135.7796,35.0031,0 135.778,35.0031,0 135.778,35.0042,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>知恩院</name>
+        <styleUrl>#temple</styleUrl>
+        <ExtendedData><Data name="kind"><value>寺院（境内）</value></Data><Data name="note"><value>円山公園の北にある境内です。</value></Data><Data name="name_en"><value>Chion-in</value></Data><Data name="kind_en"><value>Temple (grounds)</value></Data><Data name="note_en"><value>Temple grounds north of Maruyama Park.</value></Data></ExtendedData>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>135.7813,35.0062,0 135.784,35.006,0 135.7838,35.0046,0 135.7815,35.0048,0 135.7813,35.0062,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>公園</name>
+      <Placemark>
+        <name>円山公園</name>
+        <styleUrl>#park</styleUrl>
+        <ExtendedData><Data name="kind"><value>公園</value></Data><Data name="note"><value>池の部分は穴（innerBoundaryIs）としてくり抜いているので、池を押しても公園にはなりません。</value></Data><Data name="name_en"><value>Maruyama Park</value></Data><Data name="kind_en"><value>Park</value></Data><Data name="note_en"><value>The pond is cut out as a hole (innerBoundaryIs): clicking the pond is not clicking the park.</value></Data></ExtendedData>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>135.7798,35.0048,0 135.7824,35.0045,0 135.7823,35.0026,0 135.7799,35.0024,0 135.7798,35.0048,0</coordinates></LinearRing></outerBoundaryIs><innerBoundaryIs><LinearRing><coordinates>135.7807,35.0041,0 135.7819,35.0041,0 135.7819,35.0031,0 135.7807,35.0031,0 135.7807,35.0041,0</coordinates></LinearRing></innerBoundaryIs></Polygon>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>散策路</name>
+      <Placemark>
+        <name>清水坂〜ねねの道</name>
+        <styleUrl>#route</styleUrl>
+        <ExtendedData><Data name="kind"><value>散策路</value></Data><Data name="note"><value>清水寺から三年坂・二年坂・ねねの道を通って八坂神社へ向かう道です。</value></Data><Data name="name_en"><value>Kiyomizu-zaka to Nene-no-michi</value></Data><Data name="kind_en"><value>Walking route</value></Data><Data name="note_en"><value>From Kiyomizu-dera down Sannenzaka, Ninenzaka and Nene-no-michi to Yasaka Shrine.</value></Data></ExtendedData>
+        <LineString><coordinates>135.7833,34.9955,0 135.7818,34.9963,0 135.781,34.9968,0 135.7804,34.9976,0 135.78,34.9983,0 135.7801,34.9992,0 135.7803,35.0004,0 135.78,35.0019,0 135.7801,35.0029,0 135.7796,35.0036,0</coordinates></LineString>
+      </Placemark>
+      <Placemark>
+        <name>八坂通</name>
+        <styleUrl>#route-side</styleUrl>
+        <ExtendedData><Data name="kind"><value>散策路（脇道）</value></Data><Data name="note"><value>二年坂から八坂の塔へ下りる道です。</value></Data><Data name="name_en"><value>Yasaka-dori</value></Data><Data name="kind_en"><value>Walking route (side street)</value></Data><Data name="note_en"><value>Down from Ninenzaka to the Yasaka Pagoda.</value></Data></ExtendedData>
+        <LineString><coordinates>135.78,34.9983,0 135.7792,34.9985,0 135.778,34.9986,0</coordinates></LineString>
+      </Placemark>
+      <Placemark>
+        <name>知恩院への参道</name>
+        <styleUrl>#route-side</styleUrl>
+        <ExtendedData><Data name="kind"><value>散策路（脇道）</value></Data><Data name="note"><value>円山公園から知恩院の三門へ向かう道です。</value></Data><Data name="name_en"><value>Approach to Chion-in</value></Data><Data name="kind_en"><value>Walking route (side street)</value></Data><Data name="note_en"><value>From Maruyama Park to the Sanmon gate of Chion-in.</value></Data></ExtendedData>
+        <LineString><coordinates>135.7822,35.0042,0 135.7826,35.0047,0 135.7832,35.0053,0</coordinates></LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>見どころ</name>
+      <Placemark>
+        <name>清水の舞台</name>
+        <styleUrl>#spot-temple-map</styleUrl>
+        <ExtendedData><Data name="kind"><value>見どころ</value></Data><Data name="note"><value>本堂の前にせり出した舞台です。</value></Data><Data name="name_en"><value>Kiyomizu Stage</value></Data><Data name="kind_en"><value>Sight</value></Data><Data name="note_en"><value>The wooden stage that juts out in front of the main hall.</value></Data></ExtendedData>
+        <Point><coordinates>135.7851,34.9948,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>八坂の塔（法観寺）</name>
+        <styleUrl>#spot-temple-map</styleUrl>
+        <ExtendedData><Data name="kind"><value>見どころ</value></Data><Data name="note"><value>東山のどこからでも見える五重塔です。</value></Data><Data name="name_en"><value>Yasaka Pagoda (Hokan-ji)</value></Data><Data name="kind_en"><value>Sight</value></Data><Data name="note_en"><value>A five-storied pagoda seen from all over Higashiyama.</value></Data></ExtendedData>
+        <Point><coordinates>135.7792,34.9986,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>高台寺 臥龍廊</name>
+        <styleUrl>#spot-temple-map</styleUrl>
+        <ExtendedData><Data name="kind"><value>見どころ</value></Data><Data name="note"><value>開山堂と霊屋を結ぶ屋根付きの階段廊です。</value></Data><Data name="name_en"><value>Garyuro, Kodai-ji</value></Data><Data name="kind_en"><value>Sight</value></Data><Data name="note_en"><value>A roofed stair corridor between the Founder's Hall and the Mausoleum.</value></Data></ExtendedData>
+        <Point><coordinates>135.7816,35.0006,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>八坂神社 西楼門</name>
+        <styleUrl>#spot-shrine-map</styleUrl>
+        <ExtendedData><Data name="kind"><value>見どころ</value></Data><Data name="note"><value>四条通から見える朱塗りの門です。</value></Data><Data name="name_en"><value>West Gate, Yasaka Shrine</value></Data><Data name="kind_en"><value>Sight</value></Data><Data name="note_en"><value>The vermilion gate seen from Shijo-dori.</value></Data></ExtendedData>
+        <Point><coordinates>135.7783,35.0037,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>祇園しだれ桜</name>
+        <styleUrl>#spot-park-map</styleUrl>
+        <ExtendedData><Data name="kind"><value>見どころ</value></Data><Data name="note"><value>円山公園の中央にある枝垂れ桜です。</value></Data><Data name="name_en"><value>Gion Weeping Cherry</value></Data><Data name="kind_en"><value>Sight</value></Data><Data name="note_en"><value>A weeping cherry tree in the middle of Maruyama Park.</value></Data></ExtendedData>
+        <Point><coordinates>135.7803,35.0044,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>知恩院 三門</name>
+        <styleUrl>#spot-temple-map</styleUrl>
+        <ExtendedData><Data name="kind"><value>見どころ</value></Data><Data name="note"><value>日本最大級の木造の門です。</value></Data><Data name="name_en"><value>Sanmon Gate, Chion-in</value></Data><Data name="kind_en"><value>Sight</value></Data><Data name="note_en"><value>One of the largest wooden gates in Japan.</value></Data></ExtendedData>
+        <Point><coordinates>135.782,35.0049,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

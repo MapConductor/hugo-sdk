@@ -5,32 +5,31 @@ category: start
 order: 1
 ---
 
-MapConductor for Astro では、Markdown の中に ```` ```mapconductor ```` のコードブロックを書くと、そこが地図になります。
+MapConductor for Hugo では、Markdown の中に ```` ```mapconductor ```` のコードブロックを書くと、そこが地図になります。
 各段の地図の下に、その地図を書いたコードブロックを載せています。
 JavaScript を書く必要はありません。要素やプロパティの名前は MapConductor のほかの版（Android・iOS・React）と同じなので、覚えた書き方はそのまま使えます。
 
 ## 0. 準備
 
-Astro のプロジェクトに、MapConductor の本体（`@mapconductor/astro-sdk`）と地図のプロバイダ（MapLibre なら
-`@mapconductor/astro-for-maplibre`）を入れます。地図のライブラリ（`maplibre-gl`）はプロバイダと一緒に入ります。
+Hugo のサイトに、MapConductor の本体（`hugo-sdk`）と地図のプロバイダ（MapLibre なら `hugo-for-maplibre`）を
+モジュールとして入れます。npm は要りません。地図のライブラリ（`maplibre-gl`）はプロバイダに入っています。
 
-```sh
-npm install @mapconductor/astro-sdk @mapconductor/astro-for-maplibre
+```toml
+# hugo.toml
+[[module.imports]]
+  path = "github.com/MapConductor/hugo-sdk/hugo-sdk"
+[[module.imports]]
+  path = "github.com/MapConductor/hugo-sdk/hugo-for-maplibre"
 ```
 
-`astro.config.mjs` に integration を 1 行足します。これで ```` ```mapconductor ```` のコードブロックが地図になります。
-入れたプロバイダや拡張パッケージは自動で見つかるので、ほかに書き足すものはありません。
+レイアウトの `<head>` に 1 行足します。これで ```` ```mapconductor ```` のコードブロックが地図になります。
+入れたプロバイダや拡張は自動で読み込まれるので、ほかに書き足すものはありません。
 
-```js
-import { defineConfig } from 'astro/config';
-import mapconductor from '@mapconductor/astro-sdk/integration';
-
-export default defineConfig({
-  integrations: [mapconductor()],
-});
+```go-html-template
+{{ partial "mapconductor.html" . }}
 ```
 
-GeoJSON やクラスタリングなどの拡張は、使うときに `@mapconductor/astro-geojson` のように足します（各サンプルのページに書いてあります）。
+GeoJSON やクラスタリングなどの拡張は、使うときに `hugo-geojson` のように足します（各サンプルのページに書いてあります）。
 
 ## 1. 地図を置く
 
