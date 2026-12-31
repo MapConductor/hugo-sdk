@@ -7,9 +7,7 @@
     "setup": "git submodule update --init --recursive && cd astro-sdk && npm ci && npm run build:packages",
     "build": "node scripts/build.mjs",
     "test": "NODE_PATH=astro-sdk/node_modules esbuild test/compile.test.ts --bundle --platform=node --format=esm --outfile=test/.out/compile.test.mjs --log-level=warning && node --test test/.out/compile.test.mjs",
-    "typecheck": "tsc --noEmit",
-    "sync-samples": "NODE_PATH=astro-sdk/node_modules esbuild scripts/sync-samples.ts --bundle --platform=node --format=esm --outfile=test/.out/sync-samples.mjs --log-level=warning && node test/.out/sync-samples.mjs",
-    "check-samples": "f=test/.out/check-$$.mjs; NODE_PATH=astro-sdk/node_modules esbuild scripts/check-samples.ts --bundle --platform=node --format=esm --outfile=$f --log-level=warning && node $f"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

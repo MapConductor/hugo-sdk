@@ -53,6 +53,24 @@ test('every block of the example site compiles', () => {
   assert.ok(count >= 12, `only ${count} blocks`);
 });
 
+test('each translation has the blocks of its Japanese page', () => {
+  const root = 'examples/basic/content';
+  for (const page of readdirSync(join(root, 'ja'))) {
+    const ja = join(root, 'ja', page, 'index.md');
+    if (!statSync(join(root, 'ja', page)).isDirectory()) continue;
+    const expected = blocksOf(readFileSync(ja, 'utf8')).length;
+    for (const lang of readdirSync(root).filter((l) => l !== 'ja')) {
+      const file = join(root, lang, page, 'index.md');
+      try {
+        statSync(file);
+      } catch {
+        continue; // not translated: the Japanese page is shown
+      }
+      assert.equal(blocksOf(readFileSync(file, 'utf8')).length, expected, file);
+    }
+  }
+});
+
 test('the map id: the block\'s id, else one keyed by the document', () => {
   const plain = blockToHtml('MapLibreMapView { }', where(1, 'a/b.md'), context);
   assert.match(plain.html, new RegExp(`id="mc-map-${hash('a/b.md')}-0"`));
