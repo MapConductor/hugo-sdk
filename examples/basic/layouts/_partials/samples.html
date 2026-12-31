@@ -1,0 +1,8 @@
+{{- /* The samples of the page's language, in the sidebar's order: by category, then `order`. */ -}}
+{{- $out := slice -}}
+{{- range $category := site.Params.categories -}}
+  {{- range sort (where site.RegularPages "Params.category" $category) "Params.order" -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

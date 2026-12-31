@@ -1,17 +1,48 @@
+{{- /* A page of the sample site: the sidebar of the language's samples and the page (astro-sdk's DslLayout). */ -}}
+{{- $samples := partial "samples.html" . -}}
 <!doctype html>
-<html lang="{{ site.Language.Locale }}">
+<html lang="{{ site.Language.Lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
-  <style>
-    body { max-width: 860px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.7; }
-    pre { background: #f6f8fa; padding: 12px; overflow-x: auto; line-height: 1.45; }
-  </style>
+  <title>{{ if .IsHome }}{{ T "siteTitle" }}{{ else }}{{ .Title }} | {{ T "siteTitle" }}{{ end }}</title>
+  <meta name="description" content="{{ if .IsHome }}{{ T "siteDescription" }}{{ else }}{{ .Description }}{{ end }}">
+  {{- with resources.Get "dsl.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end }}
   {{ partial "mapconductor.html" . }}
 </head>
 <body>
-  <nav><a href="{{ "/" | relURL }}">{{ site.Title }}</a></nav>
-  <main>{{ block "main" . }}{{ end }}</main>
+  <header class="site-header">
+    <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ T "siteTitle" }}</a>
+    {{- if gt (len .AllTranslations) 1 }}
+    <nav class="languages">
+      {{- range .AllTranslations }}
+      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="page"{{ end }}>{{ .Language.Label }}</a>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </header>
+  <div class="site-body">
+    <nav class="sidebar" aria-label="{{ T "samples" }}">
+      {{- $current := . }}
+      {{- range $category := site.Params.categories }}
+      {{- $items := where $samples "Params.category" $category }}
+      {{- with $items }}
+      <section>
+        <h2>{{ T (printf "category_%s" $category) }}</h2>
+        <ul>
+          {{- range . }}
+          <li><a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+      {{- end }}
+    </nav>
+    <main class="content">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
 </body>
 </html>

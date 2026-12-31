@@ -14,7 +14,7 @@
  * no npm. Run `npm run setup` once (astro-sdk and its packages).
  */
 import { build } from 'esbuild';
-import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,13 +29,11 @@ if (!existsSync(join(astro, 'js-sdk-core', 'dist'))) {
   process.exit(1);
 }
 
-/** The specifiers the import map resolves (hugo-sdk/layouts/_partials/mapconductor.html). */
-export const SHARED = {
-  '@mapconductor/hugo-sdk': 'hugo-sdk.js',
-  '@mapconductor/js-sdk-core': 'js-sdk-core.js',
-  '@mapconductor/astro-sdk/client': 'astro-sdk-client.js',
-  '@mapconductor/astro-sdk/codec': 'astro-sdk-codec.js',
-};
+/**
+ * The specifiers the import map resolves (hugo-sdk/layouts/_partials/mapconductor.html)
+ * -> the core's entries. Page scripts may import these too.
+ */
+const SHARED = JSON.parse(readFileSync(join(root, 'scripts/shared.json'), 'utf8'));
 
 /** CSS a script imports goes to the module's own stylesheet entry instead. */
 const cssToStylesheet = {
@@ -79,6 +77,7 @@ await build({
     'js-sdk-core': join(root, 'src/core/lib/js-sdk-core.ts'),
     'astro-sdk-client': join(root, 'src/core/lib/astro-sdk-client.ts'),
     'astro-sdk-codec': join(root, 'src/core/lib/astro-sdk-codec.ts'),
+    'astro-sdk-dsl-client': join(root, 'src/core/lib/astro-sdk-dsl-client.ts'),
   },
   outdir: coreOut,
 });

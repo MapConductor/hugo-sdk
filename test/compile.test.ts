@@ -7,10 +7,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import maplibre from '@mapconductor/astro-for-maplibre/dsl';
+import { DSL_MODULES } from '../src/dsl-modules';
 import { blockToHtml, defaultMapId, hash } from '../src/core/compile';
 
-const context = { modules: [maplibre] };
+const context = { modules: DSL_MODULES };
 const where = (fenceLine = 1, path = 'test.md') => ({
   path,
   fenceLine,
@@ -103,4 +103,25 @@ test('a block with vars carries its program for the interpreter', () => {
   const still = blockToHtml('MapLibreMapView { }', where(), context);
   assert.equal(still.interactive, false);
   assert.doesNotMatch(still.html, /<script/);
+});
+
+test("relative files resolve to where Hugo published the page's files", () => {
+  const files = { 'photo.png': '/ja/x/photo.png', 'pin.png': '/ja/x/pin.png' };
+  const source = [
+    'MapLibreMapView {',
+    '    Marker { id = "m"; position = (35.68, 139.76); icon = ImageIcon("./pin.png") }',
+    '    InfoBubble {',
+    '        marker = "m"',
+    '        content {',
+    '            ![a](./photo.png) <img src="photo.png" height="88" alt="b">',
+    '            ![c](https://example.com/c.png) ![d](./missing.png)',
+    '        }',
+    '    }',
+    '}',
+  ].join('\n');
+  const { html } = blockToHtml(source, { ...where(), files }, context);
+  assert.match(html, /\/ja\/x\/pin\.png/);
+  assert.equal(html.match(/src="\/ja\/x\/photo\.png"/g)?.length, 2);
+  assert.match(html, /src="https:\/\/example\.com\/c\.png"/);
+  assert.match(html, /src="\.\/missing\.png"/);
 });

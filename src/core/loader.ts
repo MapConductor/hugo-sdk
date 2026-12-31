@@ -21,6 +21,15 @@ function readEnv(): Record<string, string> {
   }
 }
 
+/** The page's files as published (the render hook's `data-mc-files`). */
+function readFiles(pre: HTMLElement): Record<string, string> | undefined {
+  try {
+    return pre.dataset.mcFiles ? JSON.parse(pre.dataset.mcFiles) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 async function run(): Promise<void> {
   const sources = document.querySelectorAll<HTMLElement>('pre[data-mc-source]');
   if (!sources.length) return;
@@ -38,6 +47,7 @@ async function run(): Promise<void> {
       path,
       fenceLine: Number(pre.dataset.mcLine ?? 0),
       defaultMapId: defaultMapId(path, index),
+      files: readFiles(pre),
     };
     const holder = document.createElement('div');
     try {
@@ -50,8 +60,12 @@ async function run(): Promise<void> {
       console.error(e);
     }
     pre.before(...holder.childNodes);
-    // show-code keeps the source under the map.
-    if (pre.dataset.mcShowCode === undefined) pre.remove();
+    // show-code: the hook's highlighted copy of the block, under the map.
+    const code = pre.nextElementSibling as HTMLElement | null;
+    if (pre.dataset.mcShowCode !== undefined && code?.dataset.mcCode !== undefined) {
+      code.hidden = false;
+    }
+    pre.remove();
   });
 
   await import('@mapconductor/astro-sdk/client');

@@ -53,6 +53,23 @@ function scriptJson(value: unknown): string {
     .split(' ').join('\\u2029');
 }
 
+/** A relative path -> the page's file it names, as published; else as written. */
+export function fileUrl(path: string, files: Record<string, string> | undefined): string {
+  if (!files || /^([a-zA-Z][a-zA-Z0-9+.-]*:|\/\/|\/|#)/.test(path)) return path;
+  const name = path.replace(/^\.\//, '').split(/[?#]/)[0]!;
+  return files[name] ?? path;
+}
+
+/** The images of a bubble's Markdown, pointed at the page's files. */
+function withFiles(nodes: MdNode[], files: Record<string, string> | undefined): MdNode[] {
+  if (!files) return nodes;
+  for (const node of nodes) {
+    if (node.type === 'image' && node.url !== undefined) node.url = fileUrl(node.url, files);
+    if (node.children) withFiles(node.children, files);
+  }
+  return nodes;
+}
+
 /** FNV-1a, as remark.ts keys a document's maps. */
 export function hash(text: string): string {
   let h = 0x811c9dc5;
@@ -74,6 +91,12 @@ export interface BlockWhere {
   /** The line of the opening fence in that file (`.Position.LineNumber`). */
   fenceLine: number;
   defaultMapId: string;
+  /**
+   * The page's files (its bundle's resources): name -> the URL Hugo published
+   * it at. A multilingual site publishes a file the languages share once, so
+   * `./photo.png` is not next to every language's page.
+   */
+  files?: Record<string, string>;
 }
 
 export interface CompileContext {
@@ -105,6 +128,7 @@ export function blockToHtml(
     mapViews,
     elements,
     env: context.env,
+    resolveAsset: (path) => fileUrl(path, where.files),
   });
   const { ctx, mapId, mapView } = block;
   const tags = new Set<string>([mapView.tag]);
@@ -115,7 +139,9 @@ export function blockToHtml(
       `${escapeHtml(valueText(path, ctx))}</span>`,
   });
   const markdownOf = (text: string) =>
-    toHtmlString(insertValues(sanitizeMarkdown(markdown(text)), valueSpan));
+    toHtmlString(
+      insertValues(withFiles(sanitizeMarkdown(markdown(text)), where.files), valueSpan),
+    );
 
   let out =
     `<div class="mapconductor-map" data-mc-dsl-map="${attr(mapId)}" ` +

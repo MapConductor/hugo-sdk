@@ -15,6 +15,7 @@
   "@mapconductor/js-sdk-core" (printf "%sjs-sdk-core.js" $core | relURL)
   "@mapconductor/astro-sdk/client" (printf "%sastro-sdk-client.js" $core | relURL)
   "@mapconductor/astro-sdk/codec" (printf "%sastro-sdk-codec.js" $core | relURL)
+  "@mapconductor/astro-sdk/dsl-client" (printf "%sastro-sdk-dsl-client.js" $core | relURL)
 -}}
 {{- printf "<script type=\"importmap\">%s</script>" (dict "imports" $imports | jsonify) | safeHTML }}
 {{- /*

@@ -1,0 +1,4 @@
+{{- /* The language a sample is written in: content/<lang>/<page>/index.md (a page not translated yet is the Japanese one). */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- with .File }}{{ $lang = path.Base (path.Dir (path.Dir .Filename)) }}{{ end -}}
+{{- return $lang -}}
