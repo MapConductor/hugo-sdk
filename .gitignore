@@ -1,0 +1,9 @@
+node_modules/
+test/.out/
+.hugo_build.lock
+examples/*/public/
+examples/*/resources/
+.env
+.env.*
+!.env.example
+.DS_Store
