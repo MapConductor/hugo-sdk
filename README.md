@@ -24,7 +24,7 @@ A Hugo site needs no npm: the modules carry the built scripts.
 | `hugo-vectortile/` | `VectorTileLayer { style }`, with the renderer's worker and wasm. |
 | `astro-sdk/` (submodule) | The source of the elements, the providers and js-map-dsl. Only this repository's build reads it. |
 | `src/`, `scripts/build.mjs` | The page script and the providers' entries; the build writes them into the modules' `static/`. |
-| `examples/basic/` | The sample site, laid out as astro-sdk's: sidebar by category, previous / next, the page's Markdown, six languages (a page not translated yet is the Japanese one). Its `content/` is generated from astro-sdk's samples by `npm run sync-samples`: the pages this repository's modules can show, with install instructions turned into module imports; `overrides/` holds the few words that are Astro's own, written for Hugo. |
+| `examples/basic/` | The sample site: sidebar by category, previous / next, the page's Markdown, in six languages (ja, en, de, es-419, th, hi). Its pages are this repository's own. |
 
 ## Use
 
@@ -94,8 +94,7 @@ The compiler adds about 53 KB (gzip) to a page with a map: the Markdown parser 4
 npm install
 npm run setup      # the astro-sdk submodule, its packages, built
 npm run build      # writes hugo-sdk/static and hugo-for-*/static
-npm run sync-samples  # examples/basic/content from astro-sdk's samples (restart hugo server after it)
-npm test           # compiles every block of examples/basic in Node
+npm test           # compiles every block of examples/basic (every language) in Node
 npm run typecheck
 cd examples/basic && hugo server
 ```

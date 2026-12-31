@@ -81,10 +81,12 @@
         "./node_modules/*",
         "./astro-sdk/node_modules/*"
       ]
-    }
+    },
+    "resolveJsonModule": true
   },
   "include": [
     "src",
-    "test"
+    "test",
+    "scripts/*.ts"
   ]
 }

@@ -1,7 +1,7 @@
 /**
  * The DSL definitions of the providers and extensions this repository has
- * modules for (hugo-for-*, hugo-*). The sample sync and the tests compile with
- * them; add one here with its module (scripts/build.mjs MODULES).
+ * modules for (hugo-for-*, hugo-*). The tests compile the samples with them;
+ * add one here with its module (scripts/build.mjs MODULES).
  */
 import type { DslModule } from '@mapconductor/js-map-dsl';
 import maplibre from '@mapconductor/astro-for-maplibre/dsl';
