@@ -95,6 +95,7 @@ npm install
 npm run setup      # the astro-sdk submodule, its packages, built
 npm run build      # writes hugo-sdk/static and hugo-for-*/static
 npm run sync-samples  # examples/basic/content from astro-sdk's samples (restart hugo server after it)
+npm run check-samples -- en  # every map block of astro-sdk's translations compiles (all languages without arguments)
 npm test           # compiles every block of examples/basic in Node
 npm run typecheck
 cd examples/basic && hugo server

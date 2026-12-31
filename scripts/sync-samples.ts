@@ -26,8 +26,8 @@ import { join } from 'node:path';
 import { blockToHtml, defaultMapId } from '../src/core/compile';
 import { DSL_MODULES } from '../src/dsl-modules';
 import shared from './shared.json';
+import { DEFAULT_LANGUAGE, LANGUAGES, SOURCE, blocksOf } from './samples';
 
-const SOURCE = 'astro-sdk/examples/basic/src/content/samples';
 const OUT = 'examples/basic/content';
 /**
  * The few words that are Astro's own, written for Hugo:
@@ -36,24 +36,6 @@ const OUT = 'examples/basic/content';
  * A heading or a text no longer in the sample stops the sync: the sample changed, look again.
  */
 const OVERRIDES = 'examples/basic/overrides';
-const DEFAULT_LANGUAGE = 'ja';
-const LANGUAGES = ['ja', 'en', 'de', 'es-419', 'th', 'hi'];
-
-/** The ```mapconductor blocks of a Markdown file. */
-function blocksOf(text: string): { source: string; fenceLine: number }[] {
-  const lines = text.split('\n');
-  const out: { source: string; fenceLine: number }[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const open = /^(`{3,})mapconductor\b/.exec(lines[i]!);
-    if (!open) continue;
-    const body: string[] = [];
-    let j = i + 1;
-    while (j < lines.length && !lines[j]!.startsWith(open[1]!)) body.push(lines[j++]!);
-    out.push({ source: body.join('\n'), fenceLine: i + 1 });
-    i = j;
-  }
-  return out;
-}
 
 /** Why the page cannot be shown here, or null. */
 function unsupported(page: string, files: string[]): string | null {
