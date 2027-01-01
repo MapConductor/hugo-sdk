@@ -1,5 +1,5 @@
-/** hugo-kml: KMLLayer for the blocks of a Hugo site (astro-kml). */
-import dsl from '@mapconductor/astro-kml/dsl';
-import { registerAstroModule } from '../core/register-astro';
+/** hugo-kml: KMLLayer for the blocks of a Hugo site (js-elements' kml). */
+import dsl from '@mapconductor/js-elements/kml/dsl';
+import { registerModule } from '../core/register-module';
 
-registerAstroModule(dsl, () => import('@mapconductor/astro-kml/client'));
+registerModule(dsl, () => import('@mapconductor/js-elements/kml'));

@@ -1,4 +1,46 @@
-[submodule "astro-sdk"]
-	path = astro-sdk
-	url = git@github.com:MapConductor/astro-sdk.git
-	branch = main
+[submodule "js-elements"]
+	path = js-elements
+	url = git@github.com:MapConductor/js-elements.git
+	branch = develop
+[submodule "js-map-dsl"]
+	path = js-map-dsl
+	url = git@github.com:MapConductor/js-map-dsl.git
+	branch = develop
+[submodule "js-sdk-core"]
+	path = js-sdk-core
+	url = git@github.com:MapConductor/js-sdk-core.git
+[submodule "js-vectorstyle"]
+	path = js-vectorstyle
+	url = git@github.com:MapConductor/js-vectorstyle.git
+[submodule "js-for-maplibre"]
+	path = js-for-maplibre
+	url = git@github.com:MapConductor/js-for-maplibre.git
+	branch = develop
+[submodule "js-geojson"]
+	path = js-geojson
+	url = git@github.com:MapConductor/js-geojson.git
+	branch = develop
+[submodule "js-kml"]
+	path = js-kml
+	url = git@github.com:MapConductor/js-kml.git
+	branch = develop
+[submodule "js-heatmap"]
+	path = js-heatmap
+	url = git@github.com:MapConductor/js-heatmap.git
+	branch = develop
+[submodule "js-marker-clustering"]
+	path = js-marker-clustering
+	url = git@github.com:MapConductor/js-marker-clustering.git
+	branch = develop
+[submodule "js-pmtiles"]
+	path = js-pmtiles
+	url = git@github.com:MapConductor/js-pmtiles.git
+	branch = develop
+[submodule "js-geopackage"]
+	path = js-geopackage
+	url = git@github.com:MapConductor/js-geopackage.git
+	branch = develop
+[submodule "js-vectortile"]
+	path = js-vectortile
+	url = git@github.com:MapConductor/js-vectortile.git
+	branch = develop

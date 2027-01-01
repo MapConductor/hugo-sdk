@@ -1,11 +1,10 @@
 /**
- * One ```mapconductor block, compiled in the browser: the same `<mc-*>` HTML
- * astro-sdk's remark.ts writes at build time (astro-sdk/src/dsl/remark.ts,
- * `buildMap`). Hugo runs no JavaScript while it builds, so the render hook
- * writes the block's source and this turns it into the map.
+ * One ```mapconductor block, compiled in the browser into js-elements'
+ * `<mc-*>` elements. Hugo runs no JavaScript while it builds, so the render
+ * hook writes the block's source and this turns it into the map.
  *
- * Keep it in step with `buildMap`: the elements, their attributes and the
- * interpreter's payload are the contract with astro-sdk's client.
+ * The elements, their attributes and the interpreter's payload are the
+ * contract with js-elements (its elements and `./interpreter`).
  */
 import {
   compileBlock,
@@ -22,8 +21,9 @@ import { gfm } from 'micromark-extension-gfm';
 import { toHast } from 'mdast-util-to-hast';
 import { toHtml } from 'hast-util-to-html';
 
-/** The `<script type>` of a block's program (astro-sdk's DSL_SCRIPT_TYPE). */
-export const DSL_SCRIPT_TYPE = 'application/mapconductor+json';
+import { DSL_SCRIPT_TYPE } from '@mapconductor/js-elements/constants';
+
+export { DSL_SCRIPT_TYPE };
 
 const attr = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -70,7 +70,7 @@ function withFiles(nodes: MdNode[], files: Record<string, string> | undefined): 
   return nodes;
 }
 
-/** FNV-1a, as remark.ts keys a document's maps. */
+/** FNV-1a: the key of a document's maps. */
 export function hash(text: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
@@ -201,7 +201,7 @@ export function blockToHtml(
   return { html: out, tags, interactive: !!block.shipped };
 }
 
-/** An error box in place of the map: what Astro's build would stop on. */
+/** An error box in place of the map: what a build-time integration would stop on. */
 export function errorHtml(e: unknown): string {
   const msg = e instanceof Error ? e.message : String(e);
   return (

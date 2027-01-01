@@ -1,11 +1,11 @@
 /**
- * Registers an astro-sdk DSL module whose elements each name their client
- * module: every tag loads that module once (an extension's elements share one).
+ * Registers a module's DSL definitions (js-elements') with the loader of its
+ * elements: every tag loads it once (an extension's elements share one).
  */
 import type { DslModule } from '@mapconductor/js-map-dsl';
 import { registerProvider } from '@mapconductor/hugo-sdk';
 
-export function registerAstroModule(
+export function registerModule(
   dsl: DslModule,
   load: () => Promise<unknown>,
 ): void {

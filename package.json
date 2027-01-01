@@ -1,24 +1,39 @@
 {
   "name": "mapconductor-hugo-sdk",
   "private": true,
-  "type": "module",
-  "description": "Builds the Hugo modules (hugo-sdk, hugo-for-*) from astro-sdk's Custom Elements and js-map-dsl. Hugo sites do not need npm.",
+  "description": "Builds the Hugo modules (hugo-sdk, hugo-for-*, hugo-*) from js-elements (MapConductor's Custom Elements) and js-map-dsl. Hugo sites do not need npm.",
+  "workspaces": [
+    "js-sdk-core/",
+    "js-vectorstyle/",
+    "js-map-dsl/",
+    "js-for-maplibre/",
+    "js-geojson/",
+    "js-kml/",
+    "js-heatmap/",
+    "js-marker-clustering/",
+    "js-pmtiles/",
+    "js-geopackage/",
+    "js-vectortile/",
+    "js-elements/"
+  ],
   "scripts": {
-    "setup": "git submodule update --init --recursive && cd astro-sdk && npm ci && npm run build:packages",
+    "setup": "git submodule update --init && npm install && npm run build:libs",
+    "build:libs": "npm run build --if-present --workspace @mapconductor/js-sdk-core --workspace @mapconductor/js-vectorstyle --workspace @mapconductor/js-map-dsl --workspace @mapconductor/js-for-maplibre --workspace @mapconductor/js-geojson --workspace @mapconductor/js-kml --workspace @mapconductor/js-heatmap --workspace @mapconductor/js-marker-clustering --workspace @mapconductor/js-pmtiles --workspace @mapconductor/js-geopackage --workspace @mapconductor/js-vectortile",
     "build": "node scripts/build.mjs",
-    "test": "NODE_PATH=astro-sdk/node_modules esbuild test/compile.test.ts --bundle --platform=node --format=esm --outfile=test/.out/compile.test.mjs --log-level=warning && node --test test/.out/compile.test.mjs",
-    "typecheck": "tsc --noEmit"
-  },
-  "devDependencies": {
-    "@types/node": "^20.19.43",
-    "esbuild": "^0.25.0",
-    "typescript": "^5.9.3"
+    "test": "esbuild test/compile.test.ts --bundle --platform=node --format=esm --outfile=test/.out/compile.test.mjs --log-level=warning && node --test test/.out/compile.test.mjs",
+    "typecheck": "tsc -p tsconfig.check.json"
   },
   "dependencies": {
     "hast-util-to-html": "^9.0.5",
+    "maplibre-gl": "^6.23.1",
     "mdast-util-from-markdown": "^2.0.2",
     "mdast-util-gfm": "^3.1.0",
     "mdast-util-to-hast": "^13.2.0",
     "micromark-extension-gfm": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
   }
 }

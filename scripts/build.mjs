@@ -1,17 +1,18 @@
 /**
- * Builds the Hugo modules' static files from astro-sdk (submodule) and src/:
+ * Builds the Hugo modules' static files from src/, js-elements and the js-*
+ * libraries (submodules, workspaces):
  *
  *   hugo-sdk/static/mapconductor/core/   the loader, the DSL compiler and the
  *                                        shared modules the import map names
  *   hugo-sdk/static/tile-sw.js           js-sdk-core's tile service worker
  *   hugo-for-maplibre/static/mapconductor/maplibre/
  *
- * A provider's bundle leaves the shared modules (js-sdk-core, astro-sdk's
+ * A provider's bundle leaves the shared modules (js-sdk-core, js-elements'
  * client and codec, the registry) to the import map, so the page has one
  * copy of each: one MapViewElement class, one codec registry.
  *
  * The output is committed: a Hugo site takes the modules as they are, with
- * no npm. Run `npm run setup` once (astro-sdk and its packages).
+ * no npm. Run `npm run setup` once (the submodules, installed and built).
  */
 import { build } from 'esbuild';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
@@ -20,12 +21,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const astro = join(root, 'astro-sdk');
-const astroModules = join(astro, 'node_modules');
-const requireFromAstro = createRequire(join(astro, 'package.json'));
+const modules = join(root, 'node_modules');
+const requireFromRoot = createRequire(join(root, 'package.json'));
 
-if (!existsSync(join(astro, 'js-sdk-core', 'dist'))) {
-  console.error('astro-sdk is not built: run `npm run setup` first.');
+if (!existsSync(join(root, 'js-sdk-core', 'dist'))) {
+  console.error('The js-* libraries are not built: run `npm run setup` first.');
   process.exit(1);
 }
 
@@ -53,7 +53,6 @@ const common = {
   target: 'es2022',
   minify: true,
   legalComments: 'linked',
-  nodePaths: [astroModules],
   entryNames: '[name]',
   chunkNames: 'chunk-[hash]',
   logLevel: 'warning',
@@ -75,15 +74,15 @@ await build({
     mapconductor: join(root, 'src/core/loader.ts'),
     'hugo-sdk': join(root, 'src/core/registry.ts'),
     'js-sdk-core': join(root, 'src/core/lib/js-sdk-core.ts'),
-    'astro-sdk-client': join(root, 'src/core/lib/astro-sdk-client.ts'),
-    'astro-sdk-codec': join(root, 'src/core/lib/astro-sdk-codec.ts'),
-    'astro-sdk-dsl-client': join(root, 'src/core/lib/astro-sdk-dsl-client.ts'),
+    'js-elements': join(root, 'src/core/lib/js-elements.ts'),
+    'js-elements-codec': join(root, 'src/core/lib/js-elements-codec.ts'),
+    'js-elements-interpreter': join(root, 'src/core/lib/js-elements-interpreter.ts'),
     'js-map-dsl': join(root, 'src/core/lib/js-map-dsl.ts'),
   },
   outdir: coreOut,
 });
 copyFileSync(
-  join(dirname(requireFromAstro.resolve('@mapconductor/js-sdk-core')), 'tile-sw.js'),
+  join(dirname(requireFromRoot.resolve('@mapconductor/js-sdk-core')), 'tile-sw.js'),
   join(root, 'hugo-sdk/static/tile-sw.js'),
 );
 
@@ -95,14 +94,14 @@ copyFileSync(
  * loads its elements' client modules; <dir>/layouts/_partials/mapconductor/
  * modules/<name>.html loads it (hugo-sdk's partial includes the ones a site has).
  */
-const vectortileDist = join(astro, 'js-vectortile/vendor/vectortile');
+const vectortileDist = join(root, 'js-vectortile/vendor/vectortile');
 export const MODULES = [
   {
     name: 'maplibre',
     dir: 'hugo-for-maplibre',
     entry: 'src/providers/maplibre.ts',
-    stylesheet: requireFromAstro.resolve('@mapconductor/js-for-maplibre/style.css'),
-    copy: [[join(astroModules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']],
+    stylesheet: requireFromRoot.resolve('@mapconductor/js-for-maplibre/style.css'),
+    copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']],
   },
   { name: 'geojson', dir: 'hugo-geojson', entry: 'src/extensions/geojson.ts' },
   { name: 'kml', dir: 'hugo-kml', entry: 'src/extensions/kml.ts' },
@@ -121,12 +120,22 @@ export const MODULES = [
   },
 ];
 
-const external = Object.keys(SHARED);
+/**
+ * The shared modules, left to the page's import map. Exactly these specifiers:
+ * esbuild's `external` would also take every subpath (`@mapconductor/js-elements`
+ * would leave `@mapconductor/js-elements/maplibre` out of the bundle).
+ */
+const sharedToImportMap = {
+  name: 'shared-to-import-map',
+  setup(b) {
+    b.onResolve({ filter: /^@mapconductor\// }, (args) => (args.path in SHARED ? { path: args.path, external: true } : undefined));
+  },
+};
 
 async function buildModule({ name, dir, entry, stylesheet, workers, copy = [] }) {
   const out = join(root, dir, 'static/mapconductor', name);
   clean(out);
-  await build({ ...common, entryPoints: { index: join(root, entry) }, outdir: out, external });
+  await build({ ...common, entryPoints: { index: join(root, entry) }, outdir: out, plugins: [...common.plugins, sharedToImportMap] });
   if (workers) {
     // A worker is its own script: nothing in it comes from the page's import map.
     await build({ ...common, entryPoints: workers, outdir: out, chunkNames: 'worker-chunk-[hash]' });

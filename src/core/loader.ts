@@ -68,7 +68,7 @@ async function run(): Promise<void> {
     pre.remove();
   });
 
-  await import('@mapconductor/astro-sdk/client');
+  await import('@mapconductor/js-elements');
   const loads: Promise<unknown>[] = [];
   const loaded = new Set<() => Promise<unknown>>();
   for (const tag of tags) {
@@ -82,7 +82,7 @@ async function run(): Promise<void> {
   }
   await Promise.all(loads);
   if (interactive) {
-    const m = await import('@mapconductor/astro-sdk/dsl-client');
+    const m = await import('@mapconductor/js-elements/interpreter');
     await m.startMapScripts();
   }
 }

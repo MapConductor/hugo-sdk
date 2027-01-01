@@ -1,5 +1,5 @@
-/** hugo-geopackage: GeoPackageRasterLayer for the blocks of a Hugo site (astro-geopackage). */
-import dsl from '@mapconductor/astro-geopackage/dsl';
-import { registerAstroModule } from '../core/register-astro';
+/** hugo-geopackage: GeoPackageRasterLayer for the blocks of a Hugo site (js-elements' geopackage). */
+import dsl from '@mapconductor/js-elements/geopackage/dsl';
+import { registerModule } from '../core/register-module';
 
-registerAstroModule(dsl, () => import('@mapconductor/astro-geopackage/client'));
+registerModule(dsl, () => import('@mapconductor/js-elements/geopackage'));

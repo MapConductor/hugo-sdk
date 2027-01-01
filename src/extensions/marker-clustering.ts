@@ -1,5 +1,5 @@
-/** hugo-marker-clustering: MarkerClusterGroup for the blocks of a Hugo site (astro-marker-clustering). */
-import dsl from '@mapconductor/astro-marker-clustering/dsl';
-import { registerAstroModule } from '../core/register-astro';
+/** hugo-marker-clustering: MarkerClusterGroup for the blocks of a Hugo site (js-elements' marker-clustering). */
+import dsl from '@mapconductor/js-elements/marker-clustering/dsl';
+import { registerModule } from '../core/register-module';
 
-registerAstroModule(dsl, () => import('@mapconductor/astro-marker-clustering/client'));
+registerModule(dsl, () => import('@mapconductor/js-elements/marker-clustering'));

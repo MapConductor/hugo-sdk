@@ -1,6 +1,6 @@
 // This page's script: moves the bus along its loop by writing the block's
 // `var busAt` (whenMapScript(id): getMapScript(id) once the map has started). The block is evaluated again on each write.
-import { whenMapScript } from '@mapconductor/astro-sdk/dsl-client';
+import { whenMapScript } from '@mapconductor/js-elements/interpreter';
 
 // The same stops as the block's Polyline.
 const STOPS: [number, number][] = [

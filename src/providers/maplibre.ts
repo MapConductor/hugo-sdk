@@ -1,13 +1,13 @@
 /**
  * hugo-for-maplibre: MapLibreMapView and MapLibreMapView2D for the blocks of
- * a Hugo site (astro-for-maplibre's DSL definitions and Custom Elements).
+ * a Hugo site (js-elements' MapLibre map view elements and DSL definitions).
  */
-import dsl from '@mapconductor/astro-for-maplibre/dsl';
-import { registerAstroModule } from '../core/register-astro';
+import dsl from '@mapconductor/js-elements/maplibre/dsl';
+import { registerModule } from '../core/register-module';
 
-registerAstroModule(dsl, async () => {
+registerModule(dsl, async () => {
   // maplibre's worker is shipped next to this script (scripts/build.mjs).
   const { setWorkerUrl } = await import('maplibre-gl');
   setWorkerUrl(new URL('./maplibre-gl-worker.mjs', import.meta.url).href);
-  await import('@mapconductor/astro-for-maplibre/client');
+  await import('@mapconductor/js-elements/maplibre');
 });
