@@ -4,14 +4,14 @@
  * add one here with its module (scripts/build.mjs MODULES).
  */
 import type { DslModule } from '@mapconductor/js-map-dsl';
-import maplibre from '@mapconductor/astro-for-maplibre/dsl';
-import geojson from '@mapconductor/astro-geojson/dsl';
-import kml from '@mapconductor/astro-kml/dsl';
-import heatmap from '@mapconductor/astro-heatmap/dsl';
-import markerClustering from '@mapconductor/astro-marker-clustering/dsl';
-import pmtiles from '@mapconductor/astro-pmtiles/dsl';
-import geopackage from '@mapconductor/astro-geopackage/dsl';
-import vectortile from '@mapconductor/astro-vectortile/dsl';
+import maplibre from '@mapconductor/js-elements/maplibre/dsl';
+import geojson from '@mapconductor/js-elements/geojson/dsl';
+import kml from '@mapconductor/js-elements/kml/dsl';
+import heatmap from '@mapconductor/js-elements/heatmap/dsl';
+import markerClustering from '@mapconductor/js-elements/marker-clustering/dsl';
+import pmtiles from '@mapconductor/js-elements/pmtiles/dsl';
+import geopackage from '@mapconductor/js-elements/geopackage/dsl';
+import vectortile from '@mapconductor/js-elements/vectortile/dsl';
 
 export const DSL_MODULES: DslModule[] = [
   maplibre,

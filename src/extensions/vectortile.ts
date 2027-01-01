@@ -1,5 +1,5 @@
-/** hugo-vectortile: VectorTileLayer for the blocks of a Hugo site (astro-vectortile). */
-import dsl from '@mapconductor/astro-vectortile/dsl';
-import { registerAstroModule } from '../core/register-astro';
+/** hugo-vectortile: VectorTileLayer for the blocks of a Hugo site (js-elements' vectortile). */
+import dsl from '@mapconductor/js-elements/vectortile/dsl';
+import { registerModule } from '../core/register-module';
 
-registerAstroModule(dsl, () => import('@mapconductor/astro-vectortile/client'));
+registerModule(dsl, () => import('@mapconductor/js-elements/vectortile'));

@@ -1,8 +1,8 @@
 {
   "@mapconductor/hugo-sdk": "hugo-sdk.js",
   "@mapconductor/js-sdk-core": "js-sdk-core.js",
-  "@mapconductor/astro-sdk/client": "astro-sdk-client.js",
-  "@mapconductor/astro-sdk/codec": "astro-sdk-codec.js",
-  "@mapconductor/astro-sdk/dsl-client": "astro-sdk-dsl-client.js",
-  "@mapconductor/js-map-dsl": "js-map-dsl.js"
+  "@mapconductor/js-map-dsl": "js-map-dsl.js",
+  "@mapconductor/js-elements": "js-elements.js",
+  "@mapconductor/js-elements/codec": "js-elements-codec.js",
+  "@mapconductor/js-elements/interpreter": "js-elements-interpreter.js"
 }

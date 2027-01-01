@@ -1,6 +1,6 @@
 # MapConductor for Hugo
 
-A ```` ```mapconductor ```` code block in the Markdown of a Hugo site becomes a map. The blocks are written the same way as MapConductor for Astro and for Docusaurus (the same DSL, `@mapconductor/js-map-dsl`), and are drawn with astro-sdk's Custom Elements.
+A ```` ```mapconductor ```` code block in the Markdown of a Hugo site becomes a map. The blocks are written the same way as MapConductor for Astro and for Docusaurus (the same DSL, `@mapconductor/js-map-dsl`), and are drawn with MapConductor's Custom Elements (`@mapconductor/js-elements`).
 
 ```mapconductor
 MapLibreMapView {
@@ -15,14 +15,14 @@ A Hugo site needs no npm: the modules carry the built scripts.
 
 | | |
 |---|---|
-| `hugo-sdk/` | The render hook of ```` ```mapconductor ```` blocks, the partial that loads the scripts, the page script (the DSL compiler and astro-sdk's elements and interpreter), and js-sdk-core's tile service worker (`/tile-sw.js`). |
-| `hugo-for-maplibre/` | `MapLibreMapView` / `MapLibreMapView2D` (astro-for-maplibre), with maplibre-gl's worker. |
+| `hugo-sdk/` | The render hook of ```` ```mapconductor ```` blocks, the partial that loads the scripts, the page script (the DSL compiler, js-elements' overlay elements and interpreter), and js-sdk-core's tile service worker (`/tile-sw.js`). |
+| `hugo-for-maplibre/` | `MapLibreMapView` / `MapLibreMapView2D` (js-elements' MapLibre map view elements), with maplibre-gl's worker. |
 | `hugo-geojson/`, `hugo-kml/` | `GeoJSONLayer` / `KMLLayer`. Each fetches its `source` and hit-tests map clicks for its `onClick`. |
 | `hugo-heatmap/` | `HeatmapOverlay { HeatmapPoint / HeatmapPoints }`. |
 | `hugo-marker-clustering/` | `MarkerClusterGroup { Marker / Markers }`. |
 | `hugo-pmtiles/`, `hugo-geopackage/` | `PMTilesRasterLayer` / `GeoPackageRasterLayer`. The archive is read a range at a time. |
 | `hugo-vectortile/` | `VectorTileLayer { style }`, with the renderer's worker and wasm. |
-| `astro-sdk/` (submodule) | The source of the elements, the providers and js-map-dsl. Only this repository's build reads it. |
+| `js-elements/`, `js-map-dsl/`, `js-sdk-core/`, `js-for-maplibre/`, `js-geojson/`, … (submodules) | The libraries the modules are built from: the Custom Elements, the DSL, the SDK core and the providers' and extensions' state. Only this repository's build reads them. |
 | `src/`, `scripts/build.mjs` | The page script and the providers' entries; the build writes them into the modules' `static/`. |
 | `examples/basic/` | The sample site: sidebar by category, previous / next, the page's Markdown, in six languages (ja, en, de, es-419, th, hi). Its pages are this repository's own. |
 
@@ -59,7 +59,7 @@ Only pages that have a block get the scripts. A page that shows other pages' con
 
 ### Page scripts
 
-A page's own script can read and write a block's `var`s (`getMapScript`, `whenMapScript`) and reach its states (`getMarkerState`, `getMapView`), as in Astro. Build it with Hugo (no npm) and leave MapConductor's modules to the import map:
+A page's own script can read and write a block's `var`s (`getMapScript`, `whenMapScript`) and reach its states (`getMarkerState`, `getMapView`). Build it with Hugo (no npm) and leave MapConductor's modules to the import map:
 
 ```go-html-template
 {{ with .Resources.Get "script.ts" }}
@@ -69,7 +69,7 @@ A page's own script can read and write a block's `var`s (`getMapScript`, `whenMa
 {{ end }}
 ```
 
-It may import `@mapconductor/js-sdk-core`, `@mapconductor/astro-sdk/client` and `@mapconductor/astro-sdk/dsl-client` (`examples/basic/content/ja/script-vars/script.ts`).
+It may import `@mapconductor/js-sdk-core`, `@mapconductor/js-elements` and `@mapconductor/js-elements/interpreter` (`examples/basic/content/ja/script-vars/script.ts`).
 
 ### Differences from Astro and Docusaurus
 
@@ -83,8 +83,8 @@ It may import `@mapconductor/js-sdk-core`, `@mapconductor/astro-sdk/client` and 
 ## How a page is built
 
 1. Hugo's render hook (`hugo-sdk/layouts/_markup/render-codeblock-mapconductor.html`) writes each block's source, escaped, as `<pre data-mc-source>` with its file and the line of its fence, and marks the page as having a map.
-2. The partial writes the import map (the shared modules: js-sdk-core, js-map-dsl, astro-sdk's client, codec and interpreter, the registry), the script of each module the site has (`_partials/mapconductor/modules/<name>.html`), and the page script.
-3. In the browser, each provider registers its DSL definitions. The page script compiles each block with js-map-dsl (parsed, every name in every branch checked, evaluated once) and writes the same `<mc-*>` elements astro-sdk writes at build time, with each bubble's Markdown as HTML, keeping only the HTML GitHub shows. Then it loads astro-sdk's elements, the map views of the providers used, and, for a block with vars or events, the interpreter.
+2. The partial writes the import map (the shared modules: js-sdk-core, js-map-dsl, js-elements and its codec and interpreter, the registry), the script of each module the site has (`_partials/mapconductor/modules/<name>.html`), and the page script.
+3. In the browser, each provider registers its DSL definitions. The page script compiles each block with js-map-dsl (parsed, every name in every branch checked, evaluated once) and writes js-elements' `<mc-*>` elements, with each bubble's Markdown as HTML, keeping only the HTML GitHub shows. Then it loads js-elements' overlay elements, the map views of the providers used, and, for a block with vars or events, the interpreter.
 
 The compiler adds about 53 KB (gzip) to a page with a map: the Markdown parser 40 KB and js-map-dsl 15 KB. MapLibre itself is about 275 KB, its worker 144 KB.
 
@@ -92,14 +92,14 @@ The compiler adds about 53 KB (gzip) to a page with a map: the Markdown parser 4
 
 ```sh
 npm install
-npm run setup      # the astro-sdk submodule, its packages, built
+npm run setup      # the submodules (js-elements, js-*), installed and built
 npm run build      # writes hugo-sdk/static and hugo-for-*/static
 npm test           # compiles every block of examples/basic (every language) in Node
 npm run typecheck
 cd examples/basic && hugo server
 ```
 
-The modules' `static/` is committed: after changing `src/` or bumping `astro-sdk`, run `npm run build` and commit its output.
+The modules' `static/` is committed: after changing `src/` or bumping a submodule, run `npm run build` and commit its output.
 
 ## License
 

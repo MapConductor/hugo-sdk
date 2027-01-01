@@ -1,5 +1,5 @@
-/** hugo-geojson: GeoJSONLayer for the blocks of a Hugo site (astro-geojson). */
-import dsl from '@mapconductor/astro-geojson/dsl';
-import { registerAstroModule } from '../core/register-astro';
+/** hugo-geojson: GeoJSONLayer for the blocks of a Hugo site (js-elements' geojson). */
+import dsl from '@mapconductor/js-elements/geojson/dsl';
+import { registerModule } from '../core/register-module';
 
-registerAstroModule(dsl, () => import('@mapconductor/astro-geojson/client'));
+registerModule(dsl, () => import('@mapconductor/js-elements/geojson'));
