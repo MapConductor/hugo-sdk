@@ -1,0 +1,1 @@
+import{a}from"./chunk-XHR4JNWL.js";var l=new a("cyan"),t=1,o=.25,i=new a("black"),d=.4,r=.2,s=.25,f="default",u="temporary",c=new a("yellow"),h=8;export{l as a,t as b,o as c,i as d,d as e,r as f,s as g,f as h,u as i,c as j,h as k};

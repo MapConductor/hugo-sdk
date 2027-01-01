@@ -1,0 +1,1 @@
+import{h as r,j as a}from"./chunk-AOSMSGXJ.js";function s(t,o,e){r(a.getLogger(`esri.geometry.operators.${t}`),`${o} is deprecated. Refactor using @arcgis/codemod or manually replace usages with ${e} instead.`,{replacement:e,warnOnce:!0})}export{s as a};

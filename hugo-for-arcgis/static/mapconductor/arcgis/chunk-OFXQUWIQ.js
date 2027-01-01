@@ -1,0 +1,1 @@
+function l(n,o,t){for(let e=0;e<t;++e)o[e*2]=n[e],o[e*2+1]=n[e]-o[e*2]}function u(n,o){let t=n.length;for(let e=0;e<t;++e)r[0]=n[e],o[e]=r[0];return o}function c(n,o){let t=n.length;for(let e=0;e<t;++e)r[0]=n[e],r[1]=n[e]-r[0],o[e]=r[1];return o}var r=new Float32Array(2);export{l as a,u as b,c};

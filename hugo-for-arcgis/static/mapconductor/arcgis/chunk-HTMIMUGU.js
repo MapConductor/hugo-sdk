@@ -1,0 +1,1 @@
+function n(t){let{objectIdField:i,uniqueIdFields:e}=t;return e?.length?e.length>=2?{type:"unique-id-composite",fieldNames:e}:{type:"unique-id-simple",fieldName:e[0]}:{type:"object-id",fieldName:i}}export{n as a};

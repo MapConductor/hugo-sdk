@@ -1,0 +1,1 @@
+import{a as s}from"./chunk-YYOTXJFS.js";import{S as i}from"./chunk-CWSIIVP4.js";import{f as a,g as o}from"./chunk-PICOTIVJ.js";import{a as t}from"./chunk-BJBJFRYX.js";var e,c=e=class extends s{constructor(r){super(r)}static from(r){return o(a(s,r)?e:s,r)}};c=e=t([i("esri.views.interactive.sketch.SketchLabelOptions")],c);export{c as a};

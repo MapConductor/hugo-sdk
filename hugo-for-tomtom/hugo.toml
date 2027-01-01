@@ -1,0 +1,4 @@
+# hugo-for-tomtom: TomTomMapView / TomTomMapView2D. Needs hugo-sdk.
+[module]
+  [module.hugoVersion]
+    min = "0.146.0"

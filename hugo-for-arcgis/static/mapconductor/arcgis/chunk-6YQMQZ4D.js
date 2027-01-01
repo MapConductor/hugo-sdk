@@ -1,0 +1,1 @@
+import{a as i}from"./chunk-GF4ZV6WI.js";import{g as r,h as o}from"./chunk-UO5IBZFZ.js";function y(n,f,s){let t;for(let e of n)if(!(!e||!o(e)||"vertexAttributes"in e)){if(!t){let p="type"in e?e.type:r(e);if(t=i(p,f,s),!t)return}t(e)}}export{y as a};

@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-IIVOM4PX.js";import{H as i}from"./chunk-7YYF3UVW.js";var e=class r extends n{constructor(t,a,s,l=3){super(s,l),this.lineStart=t,this.lineEnd=a}equals(t){return t instanceof r&&i(this.lineStart,t.lineStart)&&i(this.lineEnd,t.lineEnd)}};export{e as a};

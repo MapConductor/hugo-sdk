@@ -1,0 +1,1 @@
+import{n as p}from"./chunk-7U3SULT3.js";import{a as s}from"./chunk-P3SIW6RP.js";import{j as i}from"./chunk-JELNHP7T.js";import{c as n}from"./chunk-R7CVE5SI.js";function u(t,r){let e=p(t,s.absolute);if(!e)return null;let o=e.position;return!n(t.spatialReference,r)&&(o=new Float64Array(e.position.length),!i(e.position,t.spatialReference,0,o,r,0))?null:o}export{u as a};

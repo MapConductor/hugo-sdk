@@ -1,0 +1,1 @@
+import{c as e}from"./chunk-QJEUT3HS.js";import{b as o}from"./chunk-DPDITQ2U.js";import{a as i}from"./chunk-BJBJFRYX.js";var s=class extends e{constructor(){super(...arguments),this.hasEmissive=!1}};i([o()],s.prototype,"hasEmissive",void 0);export{s as a};

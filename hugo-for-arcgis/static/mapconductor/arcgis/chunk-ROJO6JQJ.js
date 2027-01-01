@@ -1,0 +1,1 @@
+function u(e,t,i){let a=e.parameters.maxTextureSize,{texelStride:r}=t,n=Math.floor(a/r)*a;return Math.min(n,i+1)}function m(e,t,i){return u(e,t,i)*t.byteStride}function o(e){let t=Math.ceil(Math.sqrt(e)),i=Math.ceil(e/t);return{itemCount:t*i,itemWidth:t,itemHeight:i}}export{u as a,m as b,o as c};

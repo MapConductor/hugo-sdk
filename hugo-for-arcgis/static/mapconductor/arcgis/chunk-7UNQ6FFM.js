@@ -1,0 +1,1 @@
+var i,l=null,n=new Map;async function o(e){l??=(i??=import("./chunk-2U5FWD3T.js"),await i);let t=e.view,a=n.get(t);return a||(a=new l.default({view:t}),n.set(t,a)),a.addVoxelLayer(e)}function r(e){return n.get(e)}function s(e){let t=e.view,a=n.get(t);a&&a.removeVoxelLayer(e)<1&&(n.delete(t),n.size===0&&(i=null,l=null))}export{o as a,r as b,s as c};

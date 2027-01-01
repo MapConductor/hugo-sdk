@@ -37,7 +37,7 @@
 {{- printf "<script type=\"application/json\" id=\"mapconductor-env\">%s</script>" (jsonify .) | safeHTML }}
 {{- end }}
 {{- /* The providers (hugo-for-*) and extensions (hugo-*) the site has. */ -}}
-{{- range $name := slice "maplibre" "geojson" "kml" "heatmap" "marker-clustering" "pmtiles" "geopackage" "vectortile" }}
+{{- range $name := slice "maplibre" "arcgis" "azuremaps" "cesium" "deckgl" "googlemaps" "here" "leaflet" "longdo" "mapbox" "mapkit" "maptiler" "openlayers" "tomtom" "geojson" "kml" "heatmap" "marker-clustering" "pmtiles" "geopackage" "vectortile" }}
 {{- $p := printf "mapconductor/modules/%s.html" $name }}
 {{- if templates.Exists (printf "_partials/%s" $p) }}{{ partial $p $page }}{{ end }}
 {{- end }}

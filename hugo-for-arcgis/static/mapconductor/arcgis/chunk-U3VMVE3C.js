@@ -1,0 +1,1 @@
+import{c as i}from"./chunk-5JCLZC2B.js";var t=15.5,e=4,o=64,s=1024,l={outlineWidth:.75,referenceWidth:.75,cap:i.CIMSolidStroke.capstyle,join:i.CIMSolidStroke.joinstyle,miterLimit:i.CIMSolidStroke.miterlimit};export{t as a,e as b,o as c,s as d,l as e};

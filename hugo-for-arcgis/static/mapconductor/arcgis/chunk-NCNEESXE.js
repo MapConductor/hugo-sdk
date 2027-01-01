@@ -1,0 +1,1 @@
+import{d as l}from"./chunk-PO4WJNUD.js";import{T as a}from"./chunk-7BK7TPKB.js";function s(e){let t="metric";if(!e)return t;let{map:r}=e,i=(r&&"portalItem"in r?r.portalItem?.portal:null)??l.getDefault();switch(i.user?.units??i.units){case t:return t;case"english":return"imperial"}return a(e.spatialReference)??t}export{s as a};

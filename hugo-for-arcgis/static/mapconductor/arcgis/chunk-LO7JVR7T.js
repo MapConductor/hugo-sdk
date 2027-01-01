@@ -1,0 +1,1 @@
+import{b as t}from"./chunk-P7QMDMQV.js";import{R as a}from"./chunk-CWSIIVP4.js";import{a as r}from"./chunk-BJBJFRYX.js";var e=class extends t{constructor(){super(...arguments),this.layer=null}get availableFields(){return this.layer.fieldsIndex.fields.map(l=>l.name)}};r([a({readOnly:!0})],e.prototype,"availableFields",null);export{e as a};

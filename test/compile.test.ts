@@ -46,7 +46,7 @@ test('every block of the example site compiles', () => {
   for (const file of files) {
     for (const b of blocksOf(readFileSync(file, 'utf8'))) {
       const out = blockToHtml(b.source, where(b.fenceLine, file), context);
-      assert.match(out.html, /<mc-maplibre-map-view[ -]/, file);
+      assert.match(out.html, /<mc-[a-z]+-map-view[ -]/, file);
       count++;
     }
   }

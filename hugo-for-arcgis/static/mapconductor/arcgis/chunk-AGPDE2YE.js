@@ -1,0 +1,3 @@
+import{b as s}from"./chunk-3RWGI6QO.js";import{a}from"./chunk-KJBEAWVY.js";import{a as i}from"./chunk-CDSVA4D7.js";import{a as n}from"./chunk-S7RLYPRD.js";import{a as t}from"./chunk-3TB76LGV.js";function m(o){let e=new n;e.include(i);let{fragment:r,outputs:l}=e;return l.add("fragEmission","vec4",1),r.include(s,o),r.include(a,o),r.main.add(t`vec4 transparentColor = oitBlendFragment();
+vec3 dim = emissionFilter(transparentColor.rgb, transparentColor.a);
+fragEmission = vec4(dim, 0.0);`),e}var g=Object.freeze(Object.defineProperty({__proto__:null,build:m},Symbol.toStringTag,{value:"Module"}));export{m as a,g as b};

@@ -1,0 +1,1 @@
+import{d as s}from"./chunk-ROLVGZLO.js";import{a as n}from"./chunk-5SPQRVGS.js";import{a}from"./chunk-X4GQLCJP.js";import{a as i,o as r,p as o}from"./chunk-RFKSBM2O.js";function w(t,e,m,h){let{height:f,width:d}=h??g(t),u=Math.min(d/e,f/m)*s();return n(t,{maxDeviation:u})}function g(t){let e=a(i(),t);return{width:r(e),height:o(e)}}export{w as a};

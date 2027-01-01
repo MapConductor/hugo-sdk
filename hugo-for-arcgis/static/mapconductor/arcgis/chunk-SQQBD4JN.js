@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-KNPVJK3P.js";var t=new n;function c(r,N=!0){if(!t.hasBidiChar(r))return[r,!1,{...t}];let e=t.checkContextual(r),i;i=e==="rtl"?"IDNNN":"ICNNN";let o=N?"VLYSN":"VLYNN";return[t.bidiTransform(r,i,o),!0,{...t}]}export{c as a};

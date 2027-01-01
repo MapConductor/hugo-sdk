@@ -1,0 +1,1 @@
+import{c as e}from"./chunk-XIP5CAEV.js";import{b as r}from"./chunk-HIZDTUJO.js";function p(o){return r((o-s)/n,0,1)}var s=1e5,n=9e5,b=1e4,a=e(5802e-9,13558e-9,331e-7),t=e(195e-8,5643e-9,255e-9),c=3996e-9,l=e(a[0]+t[0],a[1]+t[1],a[2]+t[2]);export{p as a,s as b,b as c,a as d,c as e,l as f};

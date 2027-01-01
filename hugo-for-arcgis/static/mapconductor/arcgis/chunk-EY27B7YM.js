@@ -1,0 +1,1 @@
+var e=Symbol("hasTransparencyModeSymbol");function r(o){return e in o}function t(o){let s=0;return o.some(({emissions:n})=>n===3||n===2&&s===1||n===1&&s===2?(s=3,!0):(n!==0&&s===0&&(s=n),!1)),s}export{e as a,r as b,t as c};

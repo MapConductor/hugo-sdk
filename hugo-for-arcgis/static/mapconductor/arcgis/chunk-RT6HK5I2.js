@@ -1,0 +1,1 @@
+import{Q as n}from"./chunk-ZY5CKPPR.js";var t=new n;function s(e,r){return t.accelerateGeometry(e,r,1)}function c(e,r,u){return t.execute(e,r,u,null)}function a(){return t.supportsCurves()}export{s as a,c as b,a as c};

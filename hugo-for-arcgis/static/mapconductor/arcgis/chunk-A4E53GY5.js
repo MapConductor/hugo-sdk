@@ -1,0 +1,1 @@
+import{c as r}from"./chunk-3GD6RJRP.js";function i(e,a){return new Promise((n,o)=>{if(e.readyState>=HTMLMediaElement.HAVE_CURRENT_DATA){n();return}a(r(e,"canplay",n)),a(r(e,"error",o))})}export{i as a};

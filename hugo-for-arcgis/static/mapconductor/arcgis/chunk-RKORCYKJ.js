@@ -1,0 +1,1 @@
+import{y as r}from"./chunk-NP7ZR36F.js";var i=class{constructor(t){this.layout=t}elementCount(t){return t.get("position").indices.length}write(t,o,s,e){e!=null&&r(s,this.layout,t,o,e)}};export{i as a};

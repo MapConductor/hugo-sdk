@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-XBCT6EGC.js";var t=class{getOperatorType(){return 10205}accelerateGeometry(e,a,o){return!1}canAccelerateGeometry(e){return!1}supportsCurves(){return!0}execute(e,a){return r(e)}};export{t as a};

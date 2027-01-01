@@ -1,0 +1,1 @@
+var h=class{constructor(t=0,i=0,s=0,a=0){this.x=t,this.y=i,this.width=s,this.height=a}get isEmpty(){return this.width<=0||this.height<=0}union(t){this.x=Math.min(this.x,t.x),this.y=Math.min(this.y,t.y),this.width=Math.max(this.width,t.width),this.height=Math.max(this.height,t.height)}};export{h as a};

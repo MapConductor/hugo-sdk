@@ -1,0 +1,1 @@
+import{i as a,j as i,k as o,m as n}from"./chunk-S3YK45MC.js";function y(r){return r&&"layer"in r?r.layer:void 0}function t(r){let e=y(r.origin);return n(e)?e=e.findSublayerForFeature(r):(o(e)||a(e))&&i(r.sourceLayer)&&(e=r.sourceLayer),e??r.sourceLayer??r.layer}export{t as a};

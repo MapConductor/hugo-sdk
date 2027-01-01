@@ -1,0 +1,1 @@
+import{M as i}from"./chunk-CWSIIVP4.js";import{a as t}from"./chunk-BJBJFRYX.js";var o=0,n=r=>{let s=r,e=class extends s{constructor(...a){super(...a),Object.defineProperty(this,"uid",{writable:!1,configurable:!1,value:Date.now().toString(16)+"-object-"+o++})}};return e=t([i("esri.core.Identifiable")],e),e},b=n(class{});export{n as a,b};

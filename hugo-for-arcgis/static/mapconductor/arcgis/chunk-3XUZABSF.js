@@ -1,0 +1,1 @@
+import{b as s}from"./chunk-ECVQ7ERL.js";var t=class{constructor(){this.uid=s()}},c=class extends t{constructor(r){super(),this.highlightName=r,this.channel=0}},a=class extends t{constructor(){super(...arguments),this.channel=1}};export{c as a,a as b};
