@@ -1,0 +1,1 @@
+import{b as i}from"./chunk-F4KMJASE.js";import{c as s}from"./chunk-LOWDLVBQ.js";var o=class extends i{constructor(e,t,a,n,c){super(e,t),this.layerViewUid=e,this.graphicUid=t,this.triangleNr=a,this.baseBoundingSphere=n,this.numLodLevels=c}};function u(r){return s(r)&&r.intersector===3&&!!r.target}export{o as a,u as b};

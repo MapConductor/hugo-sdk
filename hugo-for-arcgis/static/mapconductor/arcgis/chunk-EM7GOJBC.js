@@ -1,0 +1,1 @@
+var s=class{constructor(t){this._import=t,this.module=null,this._promise=null}getImportPromise(){return this._promise??=this._import().then(async t=>(this.module=t,t)),this._promise}};function o(i){return new s(i)}export{o as a};

@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-VT6LU2FV.js";var e=class extends r{constructor(t){super(),this.spherical=t,this.draped=!1}};function i(a){a.varyings.add("linearDepth","float",{invariant:!0})}function o(a){i(a),a.vertex.code.add("void forwardLinearDepth(float _linearDepth) { linearDepth = _linearDepth; }")}export{e as a,i as b,o as c};

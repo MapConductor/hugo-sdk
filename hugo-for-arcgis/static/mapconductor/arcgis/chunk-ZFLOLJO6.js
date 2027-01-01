@@ -1,0 +1,1 @@
+var i={brand:"lightbulb",danger:"exclamationMarkTriangle",info:"information",success:"checkCircle",warning:"exclamationMarkTriangle"},c={danger:"exclamationMarkTriangleF",info:"informationF",success:"checkCircleF",warning:"exclamationMarkTriangleF"};function e(a){return n=>n?.localName===a}export{i as a,c as b,e as c};

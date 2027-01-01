@@ -1,0 +1,1 @@
+import{a as s,b as e}from"./chunk-DPDITQ2U.js";import{a as o}from"./chunk-BJBJFRYX.js";var t=class extends s{constructor(){super(...arguments),this.output=0,this.hasEmission=!1,this.useFloatBlend=!0}};o([e({count:12})],t.prototype,"output",void 0),o([e()],t.prototype,"hasEmission",void 0),o([e()],t.prototype,"useFloatBlend",void 0);export{t as a};

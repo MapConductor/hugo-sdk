@@ -1,0 +1,1 @@
+import{g as p}from"./chunk-DO2NYOQI.js";import{R as o,S as s}from"./chunk-CWSIIVP4.js";import{a as e}from"./chunk-BJBJFRYX.js";var r,t=r=class extends p{constructor(a){super(a),this.type="selection"}clone(){return new r}};e([o({type:["selection"],readOnly:!0,json:{write:!0}})],t.prototype,"type",void 0),t=r=e([s("esri.layers.support.FeatureReductionSelection")],t);export{t as a};

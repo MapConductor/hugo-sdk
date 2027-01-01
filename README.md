@@ -17,14 +17,29 @@ A Hugo site needs no npm: the modules carry the built scripts.
 |---|---|
 | `hugo-sdk/` | The render hook of ```` ```mapconductor ```` blocks, the partial that loads the scripts, the page script (the DSL compiler, js-elements' overlay elements and interpreter), and js-sdk-core's tile service worker (`/tile-sw.js`). |
 | `hugo-for-maplibre/` | `MapLibreMapView` / `MapLibreMapView2D` (js-elements' MapLibre map view elements), with maplibre-gl's worker. |
+| `hugo-for-arcgis/`, `hugo-for-googlemaps/`, `hugo-for-mapbox/`, `hugo-for-here/`, `hugo-for-tomtom/`, `hugo-for-maptiler/`, `hugo-for-longdo/`, `hugo-for-azuremaps/`, `hugo-for-mapkit/`, `hugo-for-leaflet/`, `hugo-for-openlayers/`, `hugo-for-deckgl/`, `hugo-for-cesium/` | The other providers' map views (`ArcGISMapView`, `GoogleMapView`, …). See [Providers](#providers). |
 | `hugo-geojson/`, `hugo-kml/` | `GeoJSONLayer` / `KMLLayer`. Each fetches its `source` and hit-tests map clicks for its `onClick`. |
 | `hugo-heatmap/` | `HeatmapOverlay { HeatmapPoint / HeatmapPoints }`. |
 | `hugo-marker-clustering/` | `MarkerClusterGroup { Marker / Markers }`. |
 | `hugo-pmtiles/`, `hugo-geopackage/` | `PMTilesRasterLayer` / `GeoPackageRasterLayer`. The archive is read a range at a time. |
 | `hugo-vectortile/` | `VectorTileLayer { style }`, with the renderer's worker and wasm. |
-| `js-elements/`, `js-map-dsl/`, `js-sdk-core/`, `js-for-maplibre/`, `js-geojson/`, … (submodules) | The libraries the modules are built from: the Custom Elements, the DSL, the SDK core and the providers' and extensions' state. Only this repository's build reads them. |
+| `js-elements/`, `js-map-dsl/`, `js-sdk-core/`, `js-for-maplibre/`, `js-geojson/`, … (submodules) | The libraries the modules are built from: the Custom Elements, the DSL, the SDK core and the providers' and extensions' state. The other providers' `js-for-*` and their map libraries are npm dependencies. Only this repository's build reads them. |
 | `src/`, `scripts/build.mjs` | The page script and the providers' entries; the build writes them into the modules' `static/`. |
 | `examples/basic/` | The sample site: sidebar by category, previous / next, the page's Markdown, in six languages (ja, en, de, es-419, th, hi). Its pages are this repository's own. |
+
+## Providers
+
+The same block on each provider: only the map view's name and `mapDesign` change. Each module's README has its designs and the API key it needs.
+
+| | |
+|---|---|
+| <a href="hugo-for-maplibre/"><img src="hugo-for-maplibre/screenshot.jpg" width="400" alt="MapLibre"></a><br>[`hugo-for-maplibre`](hugo-for-maplibre/): `MapLibreMapView` | <a href="hugo-for-arcgis/"><img src="hugo-for-arcgis/screenshot.jpg" width="400" alt="ArcGIS"></a><br>[`hugo-for-arcgis`](hugo-for-arcgis/): `ArcGISMapView` |
+| <a href="hugo-for-googlemaps/"><img src="hugo-for-googlemaps/screenshot.jpg" width="400" alt="Google Maps"></a><br>[`hugo-for-googlemaps`](hugo-for-googlemaps/): `GoogleMapView` | <a href="hugo-for-mapbox/"><img src="hugo-for-mapbox/screenshot.jpg" width="400" alt="Mapbox"></a><br>[`hugo-for-mapbox`](hugo-for-mapbox/): `MapboxMapView` |
+| <a href="hugo-for-here/"><img src="hugo-for-here/screenshot.jpg" width="400" alt="HERE"></a><br>[`hugo-for-here`](hugo-for-here/): `HereMapView` | <a href="hugo-for-tomtom/"><img src="hugo-for-tomtom/screenshot.jpg" width="400" alt="TomTom"></a><br>[`hugo-for-tomtom`](hugo-for-tomtom/): `TomTomMapView` |
+| <a href="hugo-for-maptiler/"><img src="hugo-for-maptiler/screenshot.jpg" width="400" alt="MapTiler"></a><br>[`hugo-for-maptiler`](hugo-for-maptiler/): `MapTilerMapView` | <a href="hugo-for-longdo/"><img src="hugo-for-longdo/screenshot.jpg" width="400" alt="Longdo Map"></a><br>[`hugo-for-longdo`](hugo-for-longdo/): `LongdoMapView` |
+| <a href="hugo-for-azuremaps/"><img src="hugo-for-azuremaps/screenshot.jpg" width="400" alt="Azure Maps"></a><br>[`hugo-for-azuremaps`](hugo-for-azuremaps/): `AzureMapsMapView` | <a href="hugo-for-mapkit/"><img src="hugo-for-mapkit/screenshot.jpg" width="400" alt="MapKit JS"></a><br>[`hugo-for-mapkit`](hugo-for-mapkit/): `MapKitMapView` |
+| <a href="hugo-for-leaflet/"><img src="hugo-for-leaflet/screenshot.jpg" width="400" alt="Leaflet"></a><br>[`hugo-for-leaflet`](hugo-for-leaflet/): `LeafletMapView` | <a href="hugo-for-openlayers/"><img src="hugo-for-openlayers/screenshot.jpg" width="400" alt="OpenLayers"></a><br>[`hugo-for-openlayers`](hugo-for-openlayers/): `OpenLayersMapView` |
+| <a href="hugo-for-deckgl/"><img src="hugo-for-deckgl/screenshot.jpg" width="400" alt="deck.gl"></a><br>[`hugo-for-deckgl`](hugo-for-deckgl/): `DeckGLMapView` | <a href="hugo-for-cesium/"><img src="hugo-for-cesium/screenshot.jpg" width="400" alt="Cesium"></a><br>[`hugo-for-cesium`](hugo-for-cesium/): `CesiumMapView` |
 
 ## Use
 
@@ -76,7 +91,7 @@ It may import `@mapconductor/js-sdk-core`, `@mapconductor/js-elements` and `@map
 - **`show-code`:** Hugo drops the words after the language of a code block, so the block's own code is kept under the map with an attribute: ```` ```mapconductor {show-code=true} ````.
 - **Mistakes are shown on the page, not at build time.** Hugo runs no JavaScript while it builds, so a block is compiled in the browser. A mistake replaces the map with its message, file and line (`samples/x/index.md:11:5: Unknown element Markr (did you mean Marker?)`), and is also logged to the console. Without JavaScript the block's source stays on the page as code.
 - **Relative files** (images in a bubble, `ImageIcon("./pin.png")`, `GroundImage`'s image) are the page's bundle files (`content/x/index.md` next to `pin.png`). The render hook passes the URLs Hugo published them at, so they work on every language of a multilingual site too (Hugo publishes a file the languages share once).
-- **API keys** come from `params.mapconductor.env` (`PUBLIC_GOOGLE_MAPS_API_KEY = "…"`), or from the environment with a `HUGO_` prefix: `HUGO_PUBLIC_GOOGLE_MAPS_API_KEY` (Hugo's `getenv` reads only `HUGO_` variables). They are written into the pages, so use keys restricted to the site's domain. (MapLibre needs none.)
+- **API keys** come from `params.mapconductor.env` (`PUBLIC_GOOGLE_MAPS_API_KEY = "…"`), or from the environment with a `HUGO_` prefix: `HUGO_PUBLIC_GOOGLE_MAPS_API_KEY` (Hugo's `getenv` reads only `HUGO_` variables). They are written into the pages, so use keys restricted to the site's domain. (MapLibre, Leaflet, OpenLayers, deck.gl and Cesium need none.)
 - **The site's root:** the tile service worker is served at `/tile-sw.js`, so the layers drawn as tiles in the browser (GeoJSON, KML, heatmap, PMTiles, GeoPackage, vector tiles) need the site at the root of its domain. On a page's first visit they appear once the worker has taken over.
 - **The import map:** the partial writes a `<script type="importmap">` for the modules' shared scripts. A page should not have another one before it.
 

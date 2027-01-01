@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-S72JYSJ3.js";function n(e){if(typeof e=="string")return e.toLowerCase();if("name"in e)return e.name.toLowerCase();if(typeof e.value!="string")throw new r("InvalidIdentifier",null);return e.value.toLowerCase()}var t=Object.freeze({aborted:!1});export{n as a,t as b};

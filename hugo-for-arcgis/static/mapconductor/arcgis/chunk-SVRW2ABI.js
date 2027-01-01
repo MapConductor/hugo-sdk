@@ -1,0 +1,1 @@
+function l(n){let r,t=[],e,u=!1;function f(...i){return u&&r===this&&h(i,t)||(e=n.apply(this,i),r=this,t=i,u=!0),e}return f}function h(n,r){if(n.length!==r.length)return!1;for(let t=0;t<n.length;++t)if(n[t]!==r[t])return!1;return!0}export{l as a};

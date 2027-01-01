@@ -1,0 +1,1 @@
+function f(t,i){if(t&&i){for(let e of t.children)if(e.localName in i){let l=i[e.localName];if(typeof l=="function"){let o=l(e);o&&f(e,o)}else f(e,l)}}}function*a(t,i){for(let e of t.children)if(e.localName in i){let l=i[e.localName];typeof l=="function"?yield l(e):yield*a(e,l)}}export{f as a,a as b};

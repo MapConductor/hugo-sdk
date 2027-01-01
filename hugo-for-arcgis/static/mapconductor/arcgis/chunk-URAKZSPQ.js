@@ -1,0 +1,1 @@
+import{b as r,d as u}from"./chunk-RQB54SRJ.js";function t(e,a){return a.push(e.buffer),{buffer:e.buffer,layout:new u(e.layout)}}function n(e){return new r(e.layout).createView(e.buffer)}export{t as a,n as b};

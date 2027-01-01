@@ -1,0 +1,1 @@
+import{a as i}from"./chunk-IIVOM4PX.js";import{H as n}from"./chunk-7YYF3UVW.js";var s=class o extends i{constructor(t,p,a){super(p,a),this.point=t}equals(t){return t instanceof o&&n(this.point,t.point)}};export{s as a};

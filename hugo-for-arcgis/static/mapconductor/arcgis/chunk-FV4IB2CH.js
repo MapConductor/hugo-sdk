@@ -1,0 +1,1 @@
+import{e as o}from"./chunk-ZB4TGJK2.js";import{a as l}from"./chunk-C6GS3W7S.js";function g(){let a=new WeakMap,s=(e,t)=>{let r=a.get(e);r&&(r.delete(t),r.size===0&&a.delete(e))};return{register(e,t){return o(a,e,()=>new Set).add(t),l(()=>s(e,t))},forEveryOther(e,t,r){let n=a.get(e);if(n)for(let i of n)i!==t&&r(i)}}}export{g as a};

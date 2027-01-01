@@ -1,0 +1,1 @@
+import{a as t,c as i}from"./chunk-EO4HLSYP.js";var e=class{static{this.instance=i.parseSpecifier("UTC")}};function s(n){return n instanceof t?n===e.instance:n?.toString().toLowerCase()==="unknown"}function a(n){return s(n)?e.instance:n}export{e as a,s as b,a as c};

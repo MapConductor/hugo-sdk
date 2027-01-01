@@ -1,0 +1,4 @@
+# hugo-for-maptiler: MapTilerMapView / MapTilerMapView2D. Needs hugo-sdk.
+[module]
+  [module.hugoVersion]
+    min = "0.146.0"

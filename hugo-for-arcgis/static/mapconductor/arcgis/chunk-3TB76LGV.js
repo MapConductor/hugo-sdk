@@ -1,0 +1,1 @@
+var r=((t,...o)=>{let n="";for(let e=0;e<o.length;e++)n+=t[e]+o[e];return n+=t[t.length-1],n});r.int=t=>t.toFixed(),r.uint=t=>`${Math.max(0,t).toFixed()}u`,r.hexuint=t=>`0x${Math.round(Math.max(0,t)).toString(16)}u`,r.float=t=>t.toPrecision(8);function i(t,o,n=""){return t?o:n}export{r as a,i as b};

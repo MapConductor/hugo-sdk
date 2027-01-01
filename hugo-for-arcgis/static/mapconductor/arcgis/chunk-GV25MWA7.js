@@ -1,0 +1,1 @@
+import{R as e,S as r,Y as p}from"./chunk-CWSIIVP4.js";import{a as o}from"./chunk-BJBJFRYX.js";var t=class extends p{constructor(s){super(s)}};o([e()],t.prototype,"length",void 0),o([e()],t.prototype,"verticalLength",void 0),o([e()],t.prototype,"area",void 0),o([e()],t.prototype,"volume",void 0),t=o([r("esri.views.interactive.support.Units")],t);var n=t;export{n as a};

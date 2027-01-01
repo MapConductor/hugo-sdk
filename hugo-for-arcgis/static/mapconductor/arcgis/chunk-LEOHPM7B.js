@@ -1,0 +1,1 @@
+import{e as i}from"./chunk-WTATVBXR.js";import{G as o}from"./chunk-3GD6RJRP.js";function s(r){return t=>{if(r.destroyed){let e=t(i);return o(e)?e:Promise.resolve(e)}return r.immediate.schedule(t)}}export{s as a};

@@ -1,0 +1,1 @@
+import{a as o,b as s,i}from"./chunk-4KKVFW4J.js";var e;function a(){return!!e&&o()}async function p(){if(!a()){let[t,n]=await Promise.all([import("./chunk-VKTJDGW7.js"),import("./chunk-KXUMQKE3.js").then(({injectPe:r})=>r),s()]);e=new t.OperatorGeodeticLength,n(i)}}function c(t,n,r){return e.execute(t,n,r,null)}function l(){return e.supportsCurves()}export{a,p as b,c,l as d};

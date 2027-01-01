@@ -1,0 +1,1 @@
+import{b as t}from"./chunk-5TH3EOTO.js";import{R as s,S as o}from"./chunk-CWSIIVP4.js";import{a as e}from"./chunk-BJBJFRYX.js";var r=class extends t{constructor(l){super(l),this.gpuResult=null}};e([s({constructOnly:!0,clonable:"reference"})],r.prototype,"gpuResult",void 0),r=e([o("esri.views.3d.layers.VoxelGraphic")],r);export{r as a};

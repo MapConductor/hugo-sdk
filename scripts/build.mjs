@@ -103,6 +103,19 @@ export const MODULES = [
     stylesheet: requireFromRoot.resolve('@mapconductor/js-for-maplibre/style.css'),
     copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']],
   },
+  { name: 'arcgis', dir: 'hugo-for-arcgis', entry: 'src/providers/arcgis.ts', stylesheet: join(modules, '@arcgis/core/assets/esri/themes/light/main.css') },
+  { name: 'azuremaps', dir: 'hugo-for-azuremaps', entry: 'src/providers/azuremaps.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-azuremaps/style.css') },
+  { name: 'cesium', dir: 'hugo-for-cesium', entry: 'src/providers/cesium.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-cesium/style.css') },
+  { name: 'deckgl', dir: 'hugo-for-deckgl', entry: 'src/providers/deckgl.ts' },
+  { name: 'googlemaps', dir: 'hugo-for-googlemaps', entry: 'src/providers/googlemaps.ts' },
+  { name: 'here', dir: 'hugo-for-here', entry: 'src/providers/here.ts' },
+  { name: 'leaflet', dir: 'hugo-for-leaflet', entry: 'src/providers/leaflet.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-leaflet/style.css') },
+  { name: 'longdo', dir: 'hugo-for-longdo', entry: 'src/providers/longdo.ts' },
+  { name: 'mapbox', dir: 'hugo-for-mapbox', entry: 'src/providers/mapbox.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-mapbox/style.css') },
+  { name: 'mapkit', dir: 'hugo-for-mapkit', entry: 'src/providers/mapkit.ts' },
+  { name: 'maptiler', dir: 'hugo-for-maptiler', entry: 'src/providers/maptiler.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-maptiler/style.css'), copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']] },
+  { name: 'openlayers', dir: 'hugo-for-openlayers', entry: 'src/providers/openlayers.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-openlayers/style.css') },
+  { name: 'tomtom', dir: 'hugo-for-tomtom', entry: 'src/providers/tomtom.ts', copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']] },
   { name: 'geojson', dir: 'hugo-geojson', entry: 'src/extensions/geojson.ts' },
   { name: 'kml', dir: 'hugo-kml', entry: 'src/extensions/kml.ts' },
   { name: 'heatmap', dir: 'hugo-heatmap', entry: 'src/extensions/heatmap.ts' },
@@ -132,6 +145,8 @@ const sharedToImportMap = {
   },
 };
 
+const ASSET_LOADERS = Object.fromEntries(['.png', '.gif', '.svg', '.cur', '.woff', '.woff2', '.ttf', '.eot'].map((e) => [e, 'file']));
+
 async function buildModule({ name, dir, entry, stylesheet, workers, copy = [] }) {
   const out = join(root, dir, 'static/mapconductor', name);
   clean(out);
@@ -141,7 +156,8 @@ async function buildModule({ name, dir, entry, stylesheet, workers, copy = [] })
     await build({ ...common, entryPoints: workers, outdir: out, chunkNames: 'worker-chunk-[hash]' });
   }
   if (stylesheet) {
-    await build({ ...common, splitting: false, plugins: [], entryPoints: { style: stylesheet }, outdir: out });
+    // Images and fonts the stylesheet points at (Leaflet's marker images, ArcGIS's icon fonts) go next to it.
+    await build({ ...common, splitting: false, plugins: [], entryPoints: { style: stylesheet }, outdir: out, loader: ASSET_LOADERS, assetNames: 'assets/[name]-[hash]' });
   }
   for (const [from, to] of copy) copyFileSync(from, join(out, to));
 }

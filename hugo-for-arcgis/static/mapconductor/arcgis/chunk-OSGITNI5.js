@@ -1,0 +1,1 @@
+import{a}from"./chunk-IIVOM4PX.js";import{H as r}from"./chunk-7YYF3UVW.js";import{m as s}from"./chunk-NBOLFUII.js";var i=class e extends a{constructor(t,o,p=1){super(!1,p),this.start=t,this.curve=o}equals(t){return t instanceof e&&r(this.start,t.start)&&s(this.curve,t.curve)&&this.isDraped===t.isDraped&&this.domain===t.domain}};export{i as a};

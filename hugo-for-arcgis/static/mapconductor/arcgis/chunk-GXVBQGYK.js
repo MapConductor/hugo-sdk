@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-RVRIX4YQ.js";var t,n=!1,a;function i(){return t??=o("arcadeGeometryOperatorsWorker").then(e=>{a=e,n=!0,t=void 0})}async function p(e,r){return n?a.apply("invokeGeometryOp",[e,r]):(await i(),p(e,r))}export{p as a};

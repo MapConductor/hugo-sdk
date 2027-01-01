@@ -1,0 +1,1 @@
+var n=Symbol("ImageElementInstance"),t=Symbol("VideoElementInstance");function o(e){return typeof e=="object"&&!!e&&n in e}function m(e){return typeof e=="object"&&!!e&&t in e}function i(e){return o(e)||m(e)}export{n as a,t as b,m as c,i as d};

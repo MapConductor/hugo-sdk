@@ -1,0 +1,1 @@
+import{c as o}from"./chunk-DUTKNWUD.js";import{a as u}from"./chunk-U3MGXMLG.js";var n=new o;function p(e,r,t){return n.execute(e,r,t,null)}function f(e,r,t){let s=n.executeMany(new u(e),r,t,null);return Array.from(s)}function i(){return n.supportsCurves()}export{p as a,f as b,i as c};

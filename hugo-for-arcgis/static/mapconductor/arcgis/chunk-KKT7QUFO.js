@@ -1,0 +1,1 @@
+import{F as i,G as a,c as e}from"./chunk-S3YK45MC.js";function n(t){return typeof t=="object"&&!!t&&"loaded"in t&&t.loaded===!0&&"type"in t}function d(t){return!(!n(t)||!i(t)?.operations?.supportsEditing||"editingEnabled"in t&&!a(t)||e(t))}export{d as a};

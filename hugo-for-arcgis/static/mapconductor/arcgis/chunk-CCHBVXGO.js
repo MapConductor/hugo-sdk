@@ -1,0 +1,1 @@
+import{O as u,P as n,i as a,j as s}from"./chunk-ZY5CKPPR.js";var o=class{supportsCurves(){return!0}getOperatorType(){return 1}execute(e,r,t,c,p){return a(e,r,t,c,p)}isValidDE9IM(e){return s(e)===0}accelerateGeometry(e,r,t){return u(e,r,t)}canAccelerateGeometry(e){return n(e)}};export{o as a};

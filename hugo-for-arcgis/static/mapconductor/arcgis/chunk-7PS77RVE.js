@@ -1,0 +1,1 @@
+import{a as m}from"./chunk-S3XO2KFL.js";import{a as s}from"./chunk-MIX5WEKD.js";import{n as a}from"./chunk-REP5Y7T4.js";import{a as i}from"./chunk-EADHEXPF.js";import{j as n}from"./chunk-JELNHP7T.js";function y(o,t,c,e){return t==null||e==null||o.length<2?!1:a(t,e)?n(o,t,0,c,e,0,1):(r.x=o[0],r.y=o[1],r.z=o[2],r.spatialReference=t,s(r,c,e))}var r=m(0,0,0,i.WGS84);export{y as a};

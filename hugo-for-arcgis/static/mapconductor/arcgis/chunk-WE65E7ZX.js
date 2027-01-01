@@ -1,0 +1,1 @@
+import{a as t}from"./chunk-MQILL26X.js";function n(r,e,a=t){return e||=new a,e===r||e.destroyed||(e.removeAll(),i(r)?e.addMany(r):r&&e.add(r)),e}function s(r){return r}function i(r){return r&&(Array.isArray(r)||"items"in r&&Array.isArray(r.items))}export{n as a,s as b};

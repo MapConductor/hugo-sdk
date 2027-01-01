@@ -1,0 +1,1 @@
+var a=class{constructor(i,t,e,s,n=null){if(this.name=i,this.type=t,this.arraySize=n,this.bind={0:null,1:null,2:null},s)switch(e){case void 0:break;case 0:this.bind[0]=s;break;case 1:this.bind[1]=s;break;case 2:this.bind[2]=s}}equals(i){return this.type===i.type&&this.name===i.name&&this.arraySize===i.arraySize}};export{a};

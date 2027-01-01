@@ -1,0 +1,1 @@
+import{a as c}from"./chunk-XIP5CAEV.js";import{c as f}from"./chunk-RFKSBM2O.js";import{j as n}from"./chunk-JELNHP7T.js";import{c as p}from"./chunk-R7CVE5SI.js";function l(t,a,o,m){return t==null?!1:p(a,m)?(f(o,t),!0):(r[0]=t[0],r[1]=t[1],r[2]=0,!n(r,a,0,r,m,0)||(o[0]=r[0],o[1]=r[1],r[0]=t[2],r[1]=t[3],r[2]=0,!n(r,a,0,r,m,0))?!1:(o[2]=r[0],o[3]=r[1],!0))}var r=c();export{l as a};

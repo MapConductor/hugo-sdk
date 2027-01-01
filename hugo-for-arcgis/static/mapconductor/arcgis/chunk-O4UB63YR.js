@@ -1,0 +1,1 @@
+var c=class{constructor(t){this._gl=t,this._sync=t.fenceSync(t.SYNC_GPU_COMMANDS_COMPLETE,0)}poll(){let t=this._gl,s=t.clientWaitSync(this._sync,t.SYNC_FLUSH_COMMANDS_BIT,0);if(s===t.WAIT_FAILED)throw Error("clientWaitSync failed");return s!==t.TIMEOUT_EXPIRED}destroy(){this._gl.deleteSync(this._sync),this._sync=null}};export{c as a};

@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-KIQMR54C.js";var t=new n;function o(e,r){return t.accelerateGeometry(e,r,1)}function c(e,r,s){return t.execute(e,r,s,null)}function a(){return t.supportsCurves()}export{o as a,c as b,a as c};

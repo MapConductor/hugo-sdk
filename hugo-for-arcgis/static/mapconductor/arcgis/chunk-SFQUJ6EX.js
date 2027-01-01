@@ -1,0 +1,1 @@
+import{a as t,b as a}from"./chunk-DPDITQ2U.js";import{a as r}from"./chunk-BJBJFRYX.js";var e=class extends t{constructor(){super(...arguments),this.receiveShadows=!0}};r([a()],e.prototype,"receiveShadows",void 0);function n(o,i){return o.receiveShadows&&i.shadowHighlight?.getTexture()!=null}export{n as a};

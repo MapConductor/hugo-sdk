@@ -1,0 +1,1 @@
+import{a as t}from"./chunk-J4ZH767E.js";import{o as r}from"./chunk-3GD6RJRP.js";async function n(a){let e=import("./chunk-67FG4RKC.js"),i=import("./chunk-T4E73LXH.js"),o=t((await e).default,{signal:a}),s=t((await i).default,{signal:a}),m={mask:await o,overlay:await s};return r(a),m}export{n as a};
