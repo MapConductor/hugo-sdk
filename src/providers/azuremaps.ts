@@ -3,6 +3,6 @@
  * (js-elements' Azure Maps map view elements and DSL definitions).
  */
 import dsl from '@mapconductor/js-elements/azuremaps/dsl';
-import { registerModule } from '../core/register-module';
+import { registerModule } from '@mapconductor/hugo-sdk';
 
 registerModule(dsl, () => import('@mapconductor/js-elements/azuremaps'));

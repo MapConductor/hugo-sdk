@@ -1,1 +1,1 @@
-import{a,b}from"./chunk-5FDFKNXB.js";import"./chunk-WOT6VMZA.js";export{a as registerProvider,b as registeredProviders};
+import{a,b,c}from"./chunk-XLYTTRV3.js";import"./chunk-WOT6VMZA.js";export{c as registerModule,a as registerProvider,b as registeredProviders};
