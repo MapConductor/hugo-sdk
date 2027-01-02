@@ -43,7 +43,7 @@ The same block on each provider: only the map view's name and `mapDesign` change
 
 ## Use
 
-Requires Hugo 0.146 or later.
+Requires Hugo 0.156 or later.
 
 Add hugo-sdk, a provider and the extensions the blocks use, as Hugo Modules (needs Go):
 
@@ -91,14 +91,23 @@ It may import `@mapconductor/js-sdk-core`, `@mapconductor/js-elements` and `@map
 - **`show-code`:** Hugo drops the words after the language of a code block, so the block's own code is kept under the map with an attribute: ```` ```mapconductor {show-code=true} ````.
 - **Mistakes are shown on the page, not at build time.** Hugo runs no JavaScript while it builds, so a block is compiled in the browser. A mistake replaces the map with its message, file and line (`samples/x/index.md:11:5: Unknown element Markr (did you mean Marker?)`), and is also logged to the console. Without JavaScript the block's source stays on the page as code.
 - **Relative files** (images in a bubble, `ImageIcon("./pin.png")`, `GroundImage`'s image) are the page's bundle files (`content/x/index.md` next to `pin.png`). The render hook passes the URLs Hugo published them at, so they work on every language of a multilingual site too (Hugo publishes a file the languages share once).
-- **API keys** come from `params.mapconductor.env` (`PUBLIC_GOOGLE_MAPS_API_KEY = "…"`), or from the environment with a `HUGO_` prefix: `HUGO_PUBLIC_GOOGLE_MAPS_API_KEY` (Hugo's `getenv` reads only `HUGO_` variables). They are written into the pages, so use keys restricted to the site's domain. (MapLibre, Leaflet, OpenLayers, deck.gl and Cesium need none.)
+- **API keys** come from `params.mapconductor.env` (`PUBLIC_GOOGLE_MAPS_API_KEY = "…"`), or from the environment with a `HUGO_` prefix: `HUGO_PUBLIC_GOOGLE_MAPS_API_KEY` (Hugo's `getenv` reads only `HUGO_` variables; it is read for the names the site's modules list, and `params.mapconductor.env` takes any name). They are written into the pages, so use keys restricted to the site's domain. (MapLibre, Leaflet, OpenLayers, deck.gl and Cesium need none.)
 - **The site's root:** the tile service worker is served at `/tile-sw.js`, so the layers drawn as tiles in the browser (GeoJSON, KML, heatmap, PMTiles, GeoPackage, vector tiles) need the site at the root of its domain. On a page's first visit they appear once the worker has taken over.
 - **The import map:** the partial writes a `<script type="importmap">` for the modules' shared scripts. A page should not have another one before it.
 
 ## How a page is built
 
 1. Hugo's render hook (`hugo-sdk/layouts/_markup/render-codeblock-mapconductor.html`) writes each block's source, escaped, as `<pre data-mc-source>` with its file and the line of its fence, and marks the page as having a map.
-2. The partial writes the import map (the shared modules: js-sdk-core, js-map-dsl, js-elements and its codec and interpreter, the registry), the script of each module the site has (`_partials/mapconductor/modules/<name>.html`), and the page script.
+2. The partial writes the import map (the shared modules: js-sdk-core, js-map-dsl, js-elements and its codec and interpreter, the registry), the stylesheets and scripts of each module the site has, and the page script. A module says what it has in `data/mapconductor/modules/<name>.toml`, which Hugo merges into `hugo.Data`, so the partial finds every module the site adds, including ones from other repositories, without a list of names:
+
+   ```toml
+   # hugo-for-foo/data/mapconductor/modules/foo.toml
+   stylesheets = ["mapconductor/foo/style.css"]   # under the module's static/
+   scripts = ["mapconductor/foo/index.js"]
+   env = ["PUBLIC_FOO_API_KEY"]                   # read from HUGO_PUBLIC_FOO_API_KEY
+   ```
+
+   This repository's build writes these files (`scripts/build.mjs`).
 3. In the browser, each provider registers its DSL definitions. The page script compiles each block with js-map-dsl (parsed, every name in every branch checked, evaluated once) and writes js-elements' `<mc-*>` elements, with each bubble's Markdown as HTML, keeping only the HTML GitHub shows. Then it loads js-elements' overlay elements, the map views of the providers used, and, for a block with vars or events, the interpreter.
 
 The compiler adds about 53 KB (gzip) to a page with a map: the Markdown parser 40 KB and js-map-dsl 15 KB. MapLibre itself is about 275 KB, its worker 144 KB.

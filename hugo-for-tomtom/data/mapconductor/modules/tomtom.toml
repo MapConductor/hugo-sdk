@@ -1,0 +1,5 @@
+# hugo-for-tomtom: what hugo-sdk's partial puts in a page with a map. Written by scripts/build.mjs.
+# Paths are under static/; env names the API keys read from HUGO_<name>.
+stylesheets = []
+scripts = ["mapconductor/tomtom/index.js"]
+env = ["PUBLIC_TOMTOM_API_KEY"]

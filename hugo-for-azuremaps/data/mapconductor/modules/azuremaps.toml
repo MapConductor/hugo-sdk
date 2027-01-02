@@ -1,0 +1,5 @@
+# hugo-for-azuremaps: what hugo-sdk's partial puts in a page with a map. Written by scripts/build.mjs.
+# Paths are under static/; env names the API keys read from HUGO_<name>.
+stylesheets = ["mapconductor/azuremaps/style.css"]
+scripts = ["mapconductor/azuremaps/index.js"]
+env = ["PUBLIC_AZURE_MAPS_SUBSCRIPTION_KEY"]

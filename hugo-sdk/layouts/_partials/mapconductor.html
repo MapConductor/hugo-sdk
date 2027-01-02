@@ -20,26 +20,40 @@
 -}}
 {{- printf "<script type=\"importmap\">%s</script>" (dict "imports" $imports | jsonify) | safeHTML }}
 {{- /*
+  The modules the site has: each provider (hugo-for-*) and extension (hugo-*)
+  has data/mapconductor/modules/<name>.toml, which Hugo merges into hugo.Data,
+  so a module made elsewhere is found the same way:
+    stylesheets = ["mapconductor/<name>/style.css"]   (under static/)
+    scripts = ["mapconductor/<name>/index.js"]
+    env = ["PUBLIC_FOO_API_KEY"]                       (the API keys it reads)
+*/ -}}
+{{- $modules := hugo.Data.mapconductor.modules -}}
+{{- /*
   The map views' API keys, written into the page (the browser needs them):
   public keys restricted to the site's domain only. From params.mapconductor.env
   (Hugo lowercases param keys; they are written in capitals), or from the
-  environment as HUGO_PUBLIC_GOOGLE_MAPS_API_KEY etc. (Hugo's getenv reads HUGO_
-  variables only).
+  environment as HUGO_PUBLIC_GOOGLE_MAPS_API_KEY etc. for the names the modules
+  list (Hugo's getenv reads HUGO_ variables only).
 */ -}}
 {{- $keys := newScratch }}
 {{- range $k, $v := site.Params.mapconductor.env }}
 {{- $keys.SetInMap "env" (upper $k) (string $v) }}
 {{- end }}
-{{- range $name := slice "PUBLIC_ARCGIS_API_KEY" "PUBLIC_AZURE_MAPS_SUBSCRIPTION_KEY" "PUBLIC_GOOGLE_MAPS_API_KEY" "PUBLIC_HERE_API_KEY" "PUBLIC_LONGDO_API_KEY" "PUBLIC_MAPBOX_ACCESS_TOKEN" "PUBLIC_MAPKIT_TOKEN" "PUBLIC_MAPTILER_API_KEY" "PUBLIC_TOMTOM_API_KEY" }}
+{{- range $modules }}
+{{- range $name := .env }}
 {{- with getenv (printf "HUGO_%s" $name) }}{{ $keys.SetInMap "env" $name . }}{{ end }}
+{{- end }}
 {{- end }}
 {{- with $keys.Get "env" }}
 {{- printf "<script type=\"application/json\" id=\"mapconductor-env\">%s</script>" (jsonify .) | safeHTML }}
 {{- end }}
-{{- /* The providers (hugo-for-*) and extensions (hugo-*) the site has. */ -}}
-{{- range $name := slice "maplibre" "arcgis" "azuremaps" "cesium" "deckgl" "googlemaps" "here" "leaflet" "longdo" "mapbox" "mapkit" "maptiler" "openlayers" "tomtom" "geojson" "kml" "heatmap" "marker-clustering" "pmtiles" "geopackage" "vectortile" }}
-{{- $p := printf "mapconductor/modules/%s.html" $name }}
-{{- if templates.Exists (printf "_partials/%s" $p) }}{{ partial $p $page }}{{ end }}
+{{- range $modules }}
+{{- range .stylesheets }}
+<link rel="stylesheet" href="{{ . | relURL }}">
+{{- end }}
+{{- range .scripts }}
+<script type="module" src="{{ . | relURL }}"></script>
+{{- end }}
 {{- end }}
 <script type="module" src="{{ printf "%smapconductor.js" $core | relURL }}"></script>
 <style>

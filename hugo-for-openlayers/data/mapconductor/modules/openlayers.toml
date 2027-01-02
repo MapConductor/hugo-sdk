@@ -1,0 +1,5 @@
+# hugo-for-openlayers: what hugo-sdk's partial puts in a page with a map. Written by scripts/build.mjs.
+# Paths are under static/; env names the API keys read from HUGO_<name>.
+stylesheets = ["mapconductor/openlayers/style.css"]
+scripts = ["mapconductor/openlayers/index.js"]
+env = []
