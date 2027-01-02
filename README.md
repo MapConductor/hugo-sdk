@@ -107,7 +107,7 @@ It may import `@mapconductor/js-sdk-core`, `@mapconductor/js-elements` and `@map
    env = ["PUBLIC_FOO_API_KEY"]                   # read from HUGO_PUBLIC_FOO_API_KEY
    ```
 
-   This repository's build writes these files (`scripts/build.mjs`).
+   This repository's build writes these files (`scripts/build.mjs`). A module from another repository follows the same contract: see [MODULES.md](MODULES.md).
 3. In the browser, each provider registers its DSL definitions. The page script compiles each block with js-map-dsl (parsed, every name in every branch checked, evaluated once) and writes js-elements' `<mc-*>` elements, with each bubble's Markdown as HTML, keeping only the HTML GitHub shows. Then it loads js-elements' overlay elements, the map views of the providers used, and, for a block with vars or events, the interpreter.
 
 The compiler adds about 53 KB (gzip) to a page with a map: the Markdown parser 40 KB and js-map-dsl 15 KB. MapLibre itself is about 275 KB, its worker 144 KB.

@@ -1,0 +1,1 @@
+var r=[];function u(e){r.push(e)}function d(){return r}function l(e,n){let t=null,i=()=>t??=n(),s=[...(e.mapViews??[]).map(o=>o.tag),...Object.values(e.elements??{}).map(o=>o.tag)];u({dsl:e,clients:Object.fromEntries(s.map(o=>[o,i]))})}export{u as a,d as b,l as c};

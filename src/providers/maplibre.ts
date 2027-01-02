@@ -3,7 +3,7 @@
  * a Hugo site (js-elements' MapLibre map view elements and DSL definitions).
  */
 import dsl from '@mapconductor/js-elements/maplibre/dsl';
-import { registerModule } from '../core/register-module';
+import { registerModule } from '@mapconductor/hugo-sdk';
 
 registerModule(dsl, async () => {
   // maplibre's worker is shipped next to this script (scripts/build.mjs).

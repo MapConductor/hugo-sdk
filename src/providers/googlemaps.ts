@@ -3,6 +3,6 @@
  * (js-elements' Google Maps map view elements and DSL definitions).
  */
 import dsl from '@mapconductor/js-elements/googlemaps/dsl';
-import { registerModule } from '../core/register-module';
+import { registerModule } from '@mapconductor/hugo-sdk';
 
 registerModule(dsl, () => import('@mapconductor/js-elements/googlemaps'));

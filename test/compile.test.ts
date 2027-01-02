@@ -143,3 +143,12 @@ test("relative files resolve to where Hugo published the page's files", () => {
   assert.match(html, /src="https:\/\/example\.com\/c\.png"/);
   assert.match(html, /src="\.\/missing\.png"/);
 });
+
+test('the partial’s import map is scripts/shared.json (the modules’ API, MODULES.md)', () => {
+  const shared = JSON.parse(readFileSync('scripts/shared.json', 'utf8'));
+  const partial = readFileSync('hugo-sdk/layouts/_partials/mapconductor.html', 'utf8');
+  const imports = Object.fromEntries(
+    [...partial.matchAll(/"(@mapconductor\/[^"]+)" \(printf "%s([^"]+)" \$core/g)].map((m) => [m[1], m[2]]),
+  );
+  assert.deepEqual(imports, shared);
+});

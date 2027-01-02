@@ -3,6 +3,6 @@
  * (js-elements' Cesium map view elements and DSL definitions).
  */
 import dsl from '@mapconductor/js-elements/cesium/dsl';
-import { registerModule } from '../core/register-module';
+import { registerModule } from '@mapconductor/hugo-sdk';
 
 registerModule(dsl, () => import('@mapconductor/js-elements/cesium'));
