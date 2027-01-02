@@ -1,0 +1,5 @@
+# hugo-heatmap: what hugo-sdk's partial puts in a page with a map. Written by scripts/build.mjs.
+# Paths are under static/; env names the API keys read from HUGO_<name>.
+stylesheets = []
+scripts = ["mapconductor/heatmap/index.js"]
+env = []

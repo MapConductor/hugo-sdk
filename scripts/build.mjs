@@ -15,7 +15,7 @@
  * no npm. Run `npm run setup` once (the submodules, installed and built).
  */
 import { build } from 'esbuild';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -91,8 +91,9 @@ copyFileSync(
 /**
  * The providers (hugo-for-*) and extensions (hugo-*). Each is a Hugo module:
  * <dir>/static/mapconductor/<name>/index.js registers its DSL definitions and
- * loads its elements' client modules; <dir>/layouts/_partials/mapconductor/
- * modules/<name>.html loads it (hugo-sdk's partial includes the ones a site has).
+ * loads its elements' client modules; <dir>/data/mapconductor/modules/<name>.toml
+ * names its scripts, stylesheets and API key variables (`env`). hugo-sdk's
+ * partial reads every module's file from hugo.Data, so it needs no list of them.
  */
 const vectortileDist = join(root, 'js-vectortile/vendor/vectortile');
 export const MODULES = [
@@ -103,19 +104,19 @@ export const MODULES = [
     stylesheet: requireFromRoot.resolve('@mapconductor/js-for-maplibre/style.css'),
     copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']],
   },
-  { name: 'arcgis', dir: 'hugo-for-arcgis', entry: 'src/providers/arcgis.ts', stylesheet: join(modules, '@arcgis/core/assets/esri/themes/light/main.css') },
-  { name: 'azuremaps', dir: 'hugo-for-azuremaps', entry: 'src/providers/azuremaps.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-azuremaps/style.css') },
+  { name: 'arcgis', dir: 'hugo-for-arcgis', env: ['PUBLIC_ARCGIS_API_KEY'], entry: 'src/providers/arcgis.ts', stylesheet: join(modules, '@arcgis/core/assets/esri/themes/light/main.css') },
+  { name: 'azuremaps', dir: 'hugo-for-azuremaps', env: ['PUBLIC_AZURE_MAPS_SUBSCRIPTION_KEY'], entry: 'src/providers/azuremaps.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-azuremaps/style.css') },
   { name: 'cesium', dir: 'hugo-for-cesium', entry: 'src/providers/cesium.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-cesium/style.css') },
   { name: 'deckgl', dir: 'hugo-for-deckgl', entry: 'src/providers/deckgl.ts' },
-  { name: 'googlemaps', dir: 'hugo-for-googlemaps', entry: 'src/providers/googlemaps.ts' },
-  { name: 'here', dir: 'hugo-for-here', entry: 'src/providers/here.ts' },
+  { name: 'googlemaps', dir: 'hugo-for-googlemaps', env: ['PUBLIC_GOOGLE_MAPS_API_KEY'], entry: 'src/providers/googlemaps.ts' },
+  { name: 'here', dir: 'hugo-for-here', env: ['PUBLIC_HERE_API_KEY'], entry: 'src/providers/here.ts' },
   { name: 'leaflet', dir: 'hugo-for-leaflet', entry: 'src/providers/leaflet.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-leaflet/style.css') },
-  { name: 'longdo', dir: 'hugo-for-longdo', entry: 'src/providers/longdo.ts' },
-  { name: 'mapbox', dir: 'hugo-for-mapbox', entry: 'src/providers/mapbox.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-mapbox/style.css') },
-  { name: 'mapkit', dir: 'hugo-for-mapkit', entry: 'src/providers/mapkit.ts' },
-  { name: 'maptiler', dir: 'hugo-for-maptiler', entry: 'src/providers/maptiler.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-maptiler/style.css'), copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']] },
+  { name: 'longdo', dir: 'hugo-for-longdo', env: ['PUBLIC_LONGDO_API_KEY'], entry: 'src/providers/longdo.ts' },
+  { name: 'mapbox', dir: 'hugo-for-mapbox', env: ['PUBLIC_MAPBOX_ACCESS_TOKEN'], entry: 'src/providers/mapbox.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-mapbox/style.css') },
+  { name: 'mapkit', dir: 'hugo-for-mapkit', env: ['PUBLIC_MAPKIT_TOKEN'], entry: 'src/providers/mapkit.ts' },
+  { name: 'maptiler', dir: 'hugo-for-maptiler', env: ['PUBLIC_MAPTILER_API_KEY'], entry: 'src/providers/maptiler.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-maptiler/style.css'), copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']] },
   { name: 'openlayers', dir: 'hugo-for-openlayers', entry: 'src/providers/openlayers.ts', stylesheet: requireFromRoot.resolve('@mapconductor/js-for-openlayers/style.css') },
-  { name: 'tomtom', dir: 'hugo-for-tomtom', entry: 'src/providers/tomtom.ts', copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']] },
+  { name: 'tomtom', dir: 'hugo-for-tomtom', env: ['PUBLIC_TOMTOM_API_KEY'], entry: 'src/providers/tomtom.ts', copy: [[join(modules, 'maplibre-gl/dist/maplibre-gl-worker.mjs'), 'maplibre-gl-worker.mjs']] },
   { name: 'geojson', dir: 'hugo-geojson', entry: 'src/extensions/geojson.ts' },
   { name: 'kml', dir: 'hugo-kml', entry: 'src/extensions/kml.ts' },
   { name: 'heatmap', dir: 'hugo-heatmap', entry: 'src/extensions/heatmap.ts' },
@@ -147,6 +148,24 @@ const sharedToImportMap = {
 
 const ASSET_LOADERS = Object.fromEntries(['.png', '.gif', '.svg', '.cur', '.woff', '.woff2', '.ttf', '.eot'].map((e) => [e, 'file']));
 
+/** The file the module tells hugo-sdk's partial what it has with (see MODULES). */
+function writeManifest({ name, dir, stylesheet, env = [] }) {
+  const list = (xs) => `[${xs.map((x) => JSON.stringify(x)).join(', ')}]`;
+  const out = join(root, dir, 'data/mapconductor/modules');
+  mkdirSync(out, { recursive: true });
+  writeFileSync(
+    join(out, `${name}.toml`),
+    [
+      `# ${dir}: what hugo-sdk's partial puts in a page with a map. Written by scripts/build.mjs.`,
+      `# Paths are under static/; env names the API keys read from HUGO_<name>.`,
+      `stylesheets = ${list(stylesheet ? [`mapconductor/${name}/style.css`] : [])}`,
+      `scripts = ${list([`mapconductor/${name}/index.js`])}`,
+      `env = ${list(env)}`,
+      '',
+    ].join('\n'),
+  );
+}
+
 async function buildModule({ name, dir, entry, stylesheet, workers, copy = [] }) {
   const out = join(root, dir, 'static/mapconductor', name);
   clean(out);
@@ -162,6 +181,9 @@ async function buildModule({ name, dir, entry, stylesheet, workers, copy = [] })
   for (const [from, to] of copy) copyFileSync(from, join(out, to));
 }
 
-for (const m of MODULES) await buildModule(m);
+for (const m of MODULES) {
+  await buildModule(m);
+  writeManifest(m);
+}
 
 console.log(`built hugo-sdk and ${MODULES.map((m) => m.dir).join(', ')}`);

@@ -1,6 +1,6 @@
 # The sample site, in six languages: content/<lang>/<page>/index.md, the
 # page's files in the Japanese bundle (content/ja/<page>/).
-# Needs Hugo 0.153 or later (module.mounts.sites); the modules need 0.146.
+# Needs Hugo 0.156 or later (the modules: hugo.Data; this site: module.mounts.sites).
 baseURL = "http://localhost:1313/"
 title = "MapConductor for Hugo"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "section"]

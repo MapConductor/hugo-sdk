@@ -1,0 +1,5 @@
+# hugo-for-maptiler: what hugo-sdk's partial puts in a page with a map. Written by scripts/build.mjs.
+# Paths are under static/; env names the API keys read from HUGO_<name>.
+stylesheets = ["mapconductor/maptiler/style.css"]
+scripts = ["mapconductor/maptiler/index.js"]
+env = ["PUBLIC_MAPTILER_API_KEY"]
